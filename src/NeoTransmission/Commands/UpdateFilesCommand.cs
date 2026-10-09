@@ -29,7 +29,8 @@ namespace NeoTransmission.Commands
 
         public UpdateFilesCommand(JsonObject response)
         {
-            Thread.CurrentThread.CurrentUICulture = Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo(Program.Settings.Locale, true);
+            Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("en-US");
+            Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo(Program.Settings.Locale, true);
             Program.DaemonDescriptor.ResetFailCount();
             MainWindow form = Program.Form;
             JsonObject arguments = (JsonObject)response[ProtocolConstants.KEY_ARGUMENTS];

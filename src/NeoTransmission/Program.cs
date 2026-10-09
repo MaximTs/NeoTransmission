@@ -68,6 +68,7 @@ namespace NeoTransmission
             Settings = LocalSettings.TryLoad();
             UploadPrompt = Settings.UploadPrompt;
             args = Array.FindAll(args, str => !str.Equals("/m"));
+            Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("en-US");
             Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo(Settings.Locale, true);
 #if DOTNET35
             using (NamedPipeSingleInstance singleInstance = new TCPSingleInstance(TcpSingleInstancePort))

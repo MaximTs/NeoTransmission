@@ -86,7 +86,7 @@ namespace NeoTransmission.Forms
         {
             try
             {
-                Thread.CurrentThread.CurrentCulture = Thread.CurrentThread.CurrentUICulture = new CultureInfo(Program.Settings.Locale, true);
+                Thread.CurrentThread.CurrentUICulture = new CultureInfo(Program.Settings.Locale, true);
             }
             catch
             {
@@ -906,7 +906,6 @@ namespace NeoTransmission.Forms
 
         private void ChangeUiCulture(object sender, EventArgs e)
         {
-            // TODO: fix torrentInfoPanel changing language.
             try
             {
                 LocalSettings settings = Program.Settings;
@@ -917,9 +916,9 @@ namespace NeoTransmission.Forms
                         ((ToolStripMenuItem)mi).Checked = false;
                 senderMi.Checked = true;
                 settings.Locale = culture.Name;
-                Thread.CurrentThread.CurrentCulture = Thread.CurrentThread.CurrentUICulture = culture;
                 settings.Commit();
                 Program.CultureChanger.ApplyCulture(culture);
+                generalTorrentInfo.ApplyCulture(culture);
                 InitStaticContextMenus();
                 torrentListView_SelectedIndexChanged(null, null);
                 string[] statestrings = { OtherStrings.All, OtherStrings.Downloading, OtherStrings.Paused, OtherStrings.Checking, OtherStrings.Complete, OtherStrings.Incomplete, OtherStrings.Seeding, OtherStrings.Broken };

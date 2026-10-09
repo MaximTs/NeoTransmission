@@ -1,4 +1,6 @@
 ﻿using System;
+using System.ComponentModel;
+using System.Globalization;
 using System.Diagnostics.CodeAnalysis;
 using System.Windows.Forms;
 
@@ -10,6 +12,27 @@ namespace NeoTransmission.CustomControls
         {
             InitializeComponent();
             SetStyle(ControlStyles.DoubleBuffer, true);
+        }
+
+        public void ApplyCulture(CultureInfo culture)
+        {
+            ComponentResourceManager resources = new ComponentResourceManager(GetType());
+            ApplyCultureToLabels(Controls, resources, culture);
+        }
+
+        private void ApplyCultureToLabels(ControlCollection controls, ComponentResourceManager resources, CultureInfo culture)
+        {
+            foreach (Control control in controls)
+            {
+                if (control is Label)
+                {
+                    string text = resources.GetString(control.Name + ".Text", culture);
+                    if (text != null)
+                        control.Text = text;
+                }
+                if (control.HasChildren)
+                    ApplyCultureToLabels(control.Controls, resources, culture);
+            }
         }
 
         public string TorrentName

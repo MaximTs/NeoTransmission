@@ -602,7 +602,7 @@ namespace NeoTransmission.CustomControls
             // Create and fill a collection, containing all infos needed to apply localized resources.
             ComponentResourceManager resources = new ComponentResourceManager(form.GetType());
             FieldInfo[] fields = form.GetType().GetFields(BindingFlags.Instance | BindingFlags.DeclaredOnly |
-                BindingFlags.NonPublic);
+                BindingFlags.Public | BindingFlags.NonPublic);
 #if Prior2
 			ChangeInfoList changeInfos = new ChangeInfoList(fields.Length + 1);
 #else
@@ -611,7 +611,9 @@ namespace NeoTransmission.CustomControls
             changeInfos.Add(new ChangeInfo("$this", form, form.GetType()));
             for (int index = 0; index < fields.Length; index++)
             {
-                changeInfos.Add(new ChangeInfo(fields[index].Name, fields[index].GetValue(form), fields[index].FieldType));
+                object value = fields[index].GetValue(form);
+                if (value != null)
+                    changeInfos.Add(new ChangeInfo(fields[index].Name, value, fields[index].FieldType));
             }
 #if Prior2
 			changeInfos.TrimToSize();
