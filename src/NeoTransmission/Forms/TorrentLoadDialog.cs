@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
@@ -21,8 +21,8 @@ namespace NeoTransmission.Forms
         private readonly string _path;
         private MonoTorrent.Torrent _torrent;
         private readonly TorrentFilesListViewItemSorter _filesLvwColumnSorter;
-        private readonly ContextMenu _torrentSelectionMenu;
-        private readonly ContextMenu _noTorrentSelectionMenu;
+        private readonly ContextMenuStrip _torrentSelectionMenu;
+        private readonly ContextMenuStrip _noTorrentSelectionMenu;
         #endregion
 
         #region Properties
@@ -145,17 +145,17 @@ namespace NeoTransmission.Forms
 #if !MONO
             filesListView.SmallImageList = new ImageList();
 #endif
-            _noTorrentSelectionMenu = new ContextMenu();
-            _noTorrentSelectionMenu.MenuItems.Add(new MenuItem(OtherStrings.SelectAll, SelectAllHandler));
-            _torrentSelectionMenu = filesListView.ContextMenu = new ContextMenu();
-            _torrentSelectionMenu.MenuItems.Add(new MenuItem(OtherStrings.Download, DownloadHandler));
-            _torrentSelectionMenu.MenuItems.Add(new MenuItem(OtherStrings.Skip, SkipHandler));
-            _torrentSelectionMenu.MenuItems.Add(new MenuItem("-"));
-            _torrentSelectionMenu.MenuItems.Add(new MenuItem(OtherStrings.HighPriority, HighPriorityHandler));
-            _torrentSelectionMenu.MenuItems.Add(new MenuItem(OtherStrings.NormalPriority, NormalPriorityHandler));
-            _torrentSelectionMenu.MenuItems.Add(new MenuItem(OtherStrings.LowPriority, LowPriorityHandler));
-            _torrentSelectionMenu.MenuItems.Add(new MenuItem("-"));
-            _torrentSelectionMenu.MenuItems.Add(new MenuItem(OtherStrings.SelectAll, SelectAllHandler));
+            _noTorrentSelectionMenu = new ContextMenuStrip();
+            _noTorrentSelectionMenu.Items.Add(new ToolStripMenuItem(OtherStrings.SelectAll, null, SelectAllHandler));
+            _torrentSelectionMenu = filesListView.ContextMenuStrip = new ContextMenuStrip();
+            _torrentSelectionMenu.Items.Add(new ToolStripMenuItem(OtherStrings.Download, null, DownloadHandler));
+            _torrentSelectionMenu.Items.Add(new ToolStripMenuItem(OtherStrings.Skip, null, SkipHandler));
+            _torrentSelectionMenu.Items.Add(new ToolStripSeparator());
+            _torrentSelectionMenu.Items.Add(new ToolStripMenuItem(OtherStrings.HighPriority, null, HighPriorityHandler));
+            _torrentSelectionMenu.Items.Add(new ToolStripMenuItem(OtherStrings.NormalPriority, null, NormalPriorityHandler));
+            _torrentSelectionMenu.Items.Add(new ToolStripMenuItem(OtherStrings.LowPriority, null, LowPriorityHandler));
+            _torrentSelectionMenu.Items.Add(new ToolStripSeparator());
+            _torrentSelectionMenu.Items.Add(new ToolStripMenuItem(OtherStrings.SelectAll, null, SelectAllHandler));
             filesListView.ListViewItemSorter = _filesLvwColumnSorter = new TorrentFilesListViewItemSorter();
             _path = path;
             toolStripStatusLabel.Text = Text = string.Format(OtherStrings.LoadingFile, path);
@@ -262,7 +262,7 @@ namespace NeoTransmission.Forms
 
         private void filesListView_SelectedIndexChanged(object sender, EventArgs e)
         {
-            filesListView.ContextMenu = filesListView.SelectedItems.Count > 0 ? _torrentSelectionMenu : _noTorrentSelectionMenu;
+            filesListView.ContextMenuStrip = filesListView.SelectedItems.Count > 0 ? _torrentSelectionMenu : _noTorrentSelectionMenu;
         }
 
         private void altPeerLimitCheckBox_CheckedChanged(object sender, EventArgs e)

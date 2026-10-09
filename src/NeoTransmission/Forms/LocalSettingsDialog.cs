@@ -276,7 +276,7 @@ Unix:
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             linkLabel1.LinkVisited = true;
-            Process.Start(linkLabel1.Text);
+            Process.Start(new ProcessStartInfo(linkLabel1.Text) { UseShellExecute = true });
         }
 
         private void HostField_TextChanged(object sender, EventArgs e)

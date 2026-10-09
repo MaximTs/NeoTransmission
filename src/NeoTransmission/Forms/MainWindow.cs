@@ -484,9 +484,9 @@ namespace NeoTransmission.Forms
         {
             JsonObject session = Program.DaemonDescriptor.SessionData;
             int limit = Toolbox.ToBool(session[ProtocolConstants.FIELD_SPEEDLIMITDOWNENABLED]) ? Toolbox.ToInt(session[ProtocolConstants.FIELD_SPEEDLIMITDOWN]) : -1;
-            foreach (ToolStripMenuItem menuItem in ((ToolStripMenuItem)sender).DropDownItems)
+            foreach (ToolStripItem item in ((ToolStripMenuItem)sender).DropDownItems)
             {
-                if (menuItem.Tag != null)
+                if (item is ToolStripMenuItem menuItem && menuItem.Tag != null)
                     menuItem.Checked = (int)menuItem.Tag == limit;
             }
         }
@@ -495,68 +495,69 @@ namespace NeoTransmission.Forms
         {
             JsonObject session = Program.DaemonDescriptor.SessionData;
             int limit = Toolbox.ToBool(session[ProtocolConstants.FIELD_SPEEDLIMITUPENABLED]) ? Toolbox.ToInt(session[ProtocolConstants.FIELD_SPEEDLIMITUP]) : -1;
-            foreach (ToolStripMenuItem menuItem in ((ToolStripMenuItem)sender).DropDownItems)
+            foreach (ToolStripItem item in ((ToolStripMenuItem)sender).DropDownItems)
             {
-                if (menuItem.Tag != null)
+                if (item is ToolStripMenuItem menuItem && menuItem.Tag != null)
                     menuItem.Checked = (int)menuItem.Tag == limit;
             }
         }
 
         private void CreateTrayContextMenu()
         {
-            ContextMenu trayMenu = new ContextMenu();
+            ContextMenuStrip trayMenu = new ContextMenuStrip();
             if (Program.Connected)
             {
-                trayMenu.MenuItems.Add(startAllToolStripMenuItem.Text, startAllMenuItem_Click);
-                trayMenu.MenuItems.Add(stopAllToolStripMenuItem.Text, stopAllMenuItem_Click);
-                trayMenu.MenuItems.Add("-");
+                trayMenu.Items.Add(startAllToolStripMenuItem.Text, null, startAllMenuItem_Click);
+                trayMenu.Items.Add(stopAllToolStripMenuItem.Text, null, stopAllMenuItem_Click);
+                trayMenu.Items.Add("-");
 
-                MenuItem downLimitMenuItem = new MenuItem(OtherStrings.DownloadLimit);
-                downLimitMenuItem.MenuItems.Add(OtherStrings.Unlimited, ChangeSessionDownLimit).Tag = -1;
-                downLimitMenuItem.MenuItems.Add("-");
+                ToolStripMenuItem downLimitMenuItem = new ToolStripMenuItem(OtherStrings.DownloadLimit);
+                downLimitMenuItem.DropDownItems.Add(OtherStrings.Unlimited, null, ChangeSessionDownLimit).Tag = -1;
+                downLimitMenuItem.DropDownItems.Add("-");
                 TransmissionServer server = Program.Settings.Current;
                 foreach (string limit in server.DownLimit.Split(','))
                 {
                     try
                     {
                         int l = int.Parse(limit);
-                        downLimitMenuItem.MenuItems.Add(Toolbox.KbpsString(l), ChangeSessionDownLimit).Tag = l;
+                        downLimitMenuItem.DropDownItems.Add(Toolbox.KbpsString(l), null, ChangeSessionDownLimit).Tag = l;
                     }
                     catch { }
                 }
-                downLimitMenuItem.Popup += traydownlimit_Opening;
-                trayMenu.MenuItems.Add(downLimitMenuItem);
+                downLimitMenuItem.DropDownOpening += traydownlimit_Opening;
+                trayMenu.Items.Add(downLimitMenuItem);
 
-                MenuItem upLimitMenuItem = new MenuItem(OtherStrings.UploadLimit);
-                upLimitMenuItem.MenuItems.Add(OtherStrings.Unlimited, ChangeSessionUpLimit).Tag = -1;
-                upLimitMenuItem.MenuItems.Add("-");
+                ToolStripMenuItem upLimitMenuItem = new ToolStripMenuItem(OtherStrings.UploadLimit);
+                upLimitMenuItem.DropDownItems.Add(OtherStrings.Unlimited, null, ChangeSessionUpLimit).Tag = -1;
+                upLimitMenuItem.DropDownItems.Add("-");
                 foreach (string limit in server.UpLimit.Split(','))
                 {
                     try
                     {
                         int l = int.Parse(limit);
-                        upLimitMenuItem.MenuItems.Add(Toolbox.KbpsString(l), ChangeSessionUpLimit).Tag = l;
+                        upLimitMenuItem.DropDownItems.Add(Toolbox.KbpsString(l), null, ChangeSessionUpLimit).Tag = l;
                     }
                     catch { }
                 }
-                upLimitMenuItem.Popup += trayuplimit_Opening;
-                trayMenu.MenuItems.Add(upLimitMenuItem);
+                upLimitMenuItem.DropDownOpening += trayuplimit_Opening;
+                trayMenu.Items.Add(upLimitMenuItem);
 
-                trayMenu.MenuItems.Add("-");
+                trayMenu.Items.Add("-");
                 if (Program.DaemonDescriptor.RpcVersion >= 4)
                 {
-                    trayMenu.MenuItems.Add(sessionStatsButton.Text, sessionStatsButton_Click);
+                    trayMenu.Items.Add(sessionStatsButton.Text, null, sessionStatsButton_Click);
                 }
-                trayMenu.MenuItems.Add(OtherStrings.Disconnect, disconnectButton_Click);
+                trayMenu.Items.Add(OtherStrings.Disconnect, null, disconnectButton_Click);
             }
             else
             {
-                trayMenu.MenuItems.Add(OtherStrings.Connect, connectButton_Click);
+                trayMenu.Items.Add(OtherStrings.Connect, null, connectButton_Click);
             }
             notifyIcon.Text = DefaultWindowTitle;
-            trayMenu.MenuItems.Add("-");
-            trayMenu.MenuItems.Add(exitToolStripMenuItem.Text, exitToolStripMenuItem_Click);
-            notifyIcon.ContextMenu = trayMenu;
+            trayMenu.Items.Add("-");
+            trayMenu.Items.Add(exitToolStripMenuItem.Text, null, exitToolStripMenuItem_Click);
+            notifyIcon.ContextMenuStrip?.Dispose();
+            notifyIcon.ContextMenuStrip = trayMenu;
 
         }
 
@@ -2064,7 +2065,7 @@ namespace NeoTransmission.Forms
 
         private void projectSiteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Process.Start(ProjectSite);
+            Process.Start(new ProcessStartInfo(ProjectSite) { UseShellExecute = true });
         }
 
         private void showErrorLogToolStripMenuItem_Click(object sender, EventArgs e)
@@ -2259,7 +2260,7 @@ namespace NeoTransmission.Forms
                         if (MessageBox.Show(string.Format(OtherStrings.NewerVersion, latestVersion.Major, latestVersion.Minor), OtherStrings.UpgradeAvailable, MessageBoxButtons.YesNo, MessageBoxIcon.Information)
                             == DialogResult.Yes)
                         {
-                            Process.Start(DownloadsPage);
+                            Process.Start(new ProcessStartInfo(DownloadsPage) { UseShellExecute = true });
                         }
                     }
                     else
@@ -2448,6 +2449,7 @@ namespace NeoTransmission.Forms
 
         private void BackgroundProcessStart(ProcessStartInfo info)
         {
+            info.UseShellExecute = true;
             BackgroundWorker worker = new BackgroundWorker();
             worker.DoWork += worker_DoWork;
             worker.RunWorkerCompleted += worker_RunWorkerCompleted;

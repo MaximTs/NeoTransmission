@@ -1,9 +1,11 @@
 # Vendored dependencies
 
-- `Raccoom.Xml` - source project used for RSS/OPML parsing; retains its upstream identity.
-- `Jayrock` - existing Debug/Release JSON assemblies referenced directly by the application.
+- `Raccoom.Xml` - RSS/OPML source project targeting .NET 10; retains its upstream identity.
 - `WindowsAPICodePack` - existing assemblies copied beside the application for taskbar support.
 
-These are the exact dependencies inherited from the original repository. Their
-package migration and version upgrades are outside the layout change. New dependencies
-should normally use NuGet; the repository package cache is configured in `NuGet.Config`.
+JSON support comes from the `CompuMaster.Jayrock.Json` NuGet package, the .NET Standard
+port of Jayrock. The old Framework-only binaries were removed because their JSON
+exporter depends on `System.Web.UI.Control`, unavailable in modern .NET.
+
+New dependencies should normally use NuGet; the repository package cache is configured
+in `NuGet.Config`.

@@ -6,7 +6,7 @@ case "$(uname -s)" in
     exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$root/build/Build.ps1")" "$@"
     ;;
   *)
-    echo 'NeoTransmission currently targets Windows Forms / .NET Framework 2.0.' >&2
+    echo 'NeoTransmission currently targets Windows Forms / .NET 10.' >&2
     echo 'Build on Windows with build.cmd (or this script in Git Bash).' >&2
     exit 1
     ;;

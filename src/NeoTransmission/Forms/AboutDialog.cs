@@ -72,7 +72,7 @@ namespace NeoTransmission.Forms
         {
             labelHomepageLink.LinkVisited = true;
             
-            Process.Start(labelHomepageLink.Text.Substring(e.Link.Start, e.Link.Length));
+            Process.Start(new ProcessStartInfo(labelHomepageLink.Text.Substring(e.Link.Start, e.Link.Length)) { UseShellExecute = true });
         }
 
         private void labelCoders_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -80,7 +80,7 @@ namespace NeoTransmission.Forms
             try
             {
                 e.Link.Visited = true;
-                Process.Start("mailto:" + e.Link.LinkData);
+                Process.Start(new ProcessStartInfo("mailto:" + e.Link.LinkData) { UseShellExecute = true });
             }
             catch (Exception)
             {
@@ -102,7 +102,7 @@ namespace NeoTransmission.Forms
                         return titleAttribute.Title;
                     }
                 }
-                return Path.GetFileNameWithoutExtension(Assembly.GetExecutingAssembly().CodeBase);
+                return Path.GetFileNameWithoutExtension(Assembly.GetExecutingAssembly().Location);
             }
         }
 

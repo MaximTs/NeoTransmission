@@ -3,6 +3,7 @@
     <Project Path="src/NeoTransmission/NeoTransmission.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/NeoTransmission.Tests/NeoTransmission.Tests.csproj" />
     <File Path="tests/Readme.md" />
   </Folder>
   <Folder Name="/utils/">

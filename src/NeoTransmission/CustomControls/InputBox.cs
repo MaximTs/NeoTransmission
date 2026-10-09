@@ -1,4 +1,5 @@
-﻿using System;
+using System.ComponentModel;
+using System;
 using System.Windows.Forms;
 using NeoTransmission.Localization;
 
@@ -91,6 +92,7 @@ namespace NeoTransmission.CustomControls
 
             #region Private Properties
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
             internal string FormCaption
             {
                 set
@@ -99,6 +101,7 @@ namespace NeoTransmission.CustomControls
                 }
             } // property FormCaption
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
             internal string FormPrompt
             {
                 set
@@ -107,6 +110,7 @@ namespace NeoTransmission.CustomControls
                 }
             } // property FormPrompt
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
             internal string Value
             {
                 get
@@ -119,6 +123,7 @@ namespace NeoTransmission.CustomControls
                 }
             } // property Value
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
             internal bool UseSystemPasswordChar
             {
                 set

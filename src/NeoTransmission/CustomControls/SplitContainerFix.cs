@@ -1,4 +1,5 @@
-﻿using System.Windows.Forms;
+using System.ComponentModel;
+using System.Windows.Forms;
 
 namespace NeoTransmission.CustomControls
 {
@@ -9,6 +10,7 @@ namespace NeoTransmission.CustomControls
             panel2MinSize = base.Panel2MinSize;
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public new int Panel2MinSize
         {
             get
@@ -25,6 +27,7 @@ namespace NeoTransmission.CustomControls
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public new System.Drawing.Size Size
         {
             get { return base.Size; }

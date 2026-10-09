@@ -7,6 +7,7 @@
 // ===================================================================
 /* Modifications made by Elbandi */
 
+using System.ComponentModel;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -283,6 +284,7 @@ namespace NeoTransmission.CustomControls
             /// Gets or sets the color of any text displayed in the graph (labels).
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public Color TextColor
             {
                 set
@@ -302,6 +304,7 @@ namespace NeoTransmission.CustomControls
             /// Gets or sets the graph's grid color.
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public Color GridColor
             {
                 set
@@ -315,6 +318,7 @@ namespace NeoTransmission.CustomControls
                 get { return m_GridColor; }
             }
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public DashStyle GridDashStyle
             {
                 set
@@ -334,6 +338,7 @@ namespace NeoTransmission.CustomControls
             /// Gets or sets the number of pixels between each displayed magnitude.        
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public float LineInterval
             {
                 set
@@ -354,6 +359,7 @@ namespace NeoTransmission.CustomControls
             /// Gets or sets the string to display as the graph's 'maximum label'.
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public string MaxLabel
             {
                 set
@@ -376,6 +382,7 @@ namespace NeoTransmission.CustomControls
             /// Gets or sets the string to display as the graph's 'minimum label'.
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public string MinLabel
             {
                 set
@@ -399,6 +406,7 @@ namespace NeoTransmission.CustomControls
             /// the graph's grid.
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public ushort GridSize
             {
                 set
@@ -422,6 +430,7 @@ namespace NeoTransmission.CustomControls
             /// the highest magnitude pushed to the graph.
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public int MaxPeekMagnitude
             {
                 set 
@@ -441,6 +450,7 @@ namespace NeoTransmission.CustomControls
             /// automatically adjust to the lowest magnitude pushed to the graph.
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public int MinPeekMagnitude
             {
                 set 
@@ -460,6 +470,7 @@ namespace NeoTransmission.CustomControls
             /// values pushed to the graph.
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public bool AutoAdjustPeek
             {
                 set
@@ -483,6 +494,7 @@ namespace NeoTransmission.CustomControls
             /// is absolutely crucial.
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public bool HighQuality
             {
                 set
@@ -503,6 +515,7 @@ namespace NeoTransmission.CustomControls
             /// are displayed.
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public bool ShowLabels
             {
                 set
@@ -528,6 +541,7 @@ namespace NeoTransmission.CustomControls
             /// displayed.
             /// </summary>
 
+            [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
             public bool ShowGrid
             {
                 set

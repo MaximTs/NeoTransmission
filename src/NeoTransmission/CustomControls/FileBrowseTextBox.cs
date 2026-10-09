@@ -1,4 +1,5 @@
-﻿using System;
+using System.ComponentModel;
+using System;
 using System.Windows.Forms;
 using NeoTransmission.Localization;
 
@@ -153,20 +154,25 @@ namespace NeoTransmission.CustomControls
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public string Title
         {
             get { return groupBox.Text; }
             set { groupBox.Text = value; }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public string FileName
         {
             get { return fileTextBox.Text; }
             set { fileTextBox.Text = value; }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int MaxHeight { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int MinHeight { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int ImageNumber { get; set; }
     }
 }

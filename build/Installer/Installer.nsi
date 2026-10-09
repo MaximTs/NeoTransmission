@@ -104,12 +104,9 @@ Section $(NAME_SecTransmissionRemote) SecTransmissionRemote
   
   ; Put file there
   File "${APP}\NeoTransmission.exe"
-  File "${APP}\Jayrock.dll"
-  File "${APP}\Jayrock.Json.dll"
-  File "${APP}\Raccoom.Xml.dll"
-  File "${APP}\Microsoft.WindowsAPICodePack.dll"
-  File "${APP}\Microsoft.WindowsAPICodePack.Shell.dll"
-  File "${APP}\NeoTransmission.exe.config"
+  File "${APP}\*.dll"
+  File "${APP}\NeoTransmission.deps.json"
+  File "${APP}\NeoTransmission.runtimeconfig.json"
   File "${APP}\Readme.md"
   File "${APP}\LICENSE"
   
@@ -275,6 +272,9 @@ Section "Uninstall"
 
   ; Remove files and uninstaller
   Delete "$INSTDIR\NeoTransmission.exe"
+  Delete "$INSTDIR\NeoTransmission.dll"
+  Delete "$INSTDIR\NeoTransmission.deps.json"
+  Delete "$INSTDIR\NeoTransmission.runtimeconfig.json"
   Delete "$INSTDIR\Raccoom.Xml.dll"
   Delete "$INSTDIR\Microsoft.WindowsAPICodePack.dll"
   Delete "$INSTDIR\Microsoft.WindowsAPICodePack.Shell.dll"

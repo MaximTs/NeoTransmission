@@ -1,7 +1,7 @@
 # Developer utilities
 
 `GetVersion` builds `NeoTransmission.GetVersion.exe` and prints the major/minor
-assembly version of the executable passed as its argument. The NSIS installer
+file version of the EXE launcher or assembly DLL passed as its argument. The NSIS installer
 uses the built utility from `artifacts/bin/Release/GetVersion`.
 
 `Localization` contains the inherited `resxsync.exe` and Perl scripts. Run

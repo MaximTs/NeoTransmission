@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Windows.Forms;
 using NeoTransmission.CustomControls;
@@ -7,6 +8,8 @@ namespace NeoTransmission.Forms
     public partial class FindDialog : CultureForm
     {
         ListView torrentlistview;
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
 
         public ListView Torrentlistview
         {

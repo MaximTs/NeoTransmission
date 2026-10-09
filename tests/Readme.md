@@ -1,8 +1,18 @@
-# Tests
+# Regression checks
 
-Place test projects here using `<ProjectName>.Tests` for both the directory and
-the project file, for example `tests/NeoTransmission.Tests/NeoTransmission.Tests.csproj`.
-Add them to the `/tests/` solution folder in `NeoTransmission.slnx`.
+Run on Windows with the .NET 10 SDK:
 
-The inherited application has no automated test projects. This directory reserves
-their location without introducing an empty project or a new test-framework dependency.
+```bat
+dotnet run --project tests/NeoTransmission.Tests -c Release
+```
+
+This dependency-free test runner exits with a nonzero code on failure. It covers:
+
+- Creation of the main window, settings dialog and About dialog, including embedded resources.
+- Loading satellite assemblies and switching English/Russian in both directions.
+- Preservation of torrent display values and the decimal point when changing language.
+- JSON settings round trips and Windows/Unix path handling.
+- A request through the application HTTP client to a temporary loopback server.
+
+Tests use settings in memory and never load or save the user's configuration or contact
+their Transmission server. They require an interactive Windows desktop for WinForms.

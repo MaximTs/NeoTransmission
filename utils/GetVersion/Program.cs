@@ -13,9 +13,8 @@ namespace NeoTransmission.GetVersion
             try
             {
                 if (args.Length != 1)
-                    throw new Exception("One exe need");
-                Assembly assembly = Assembly.LoadFile(Path.GetFullPath(args[0]));
-                Version ver = assembly.GetName().Version;
+                    throw new ArgumentException("Specify one application EXE or assembly DLL.");
+                Version ver = Version.Parse(System.Diagnostics.FileVersionInfo.GetVersionInfo(Path.GetFullPath(args[0])).FileVersion);
                 Console.WriteLine(string.Format("{0}.{1}", ver.Major, ver.Minor));
                 Environment.ExitCode = 0;
             }

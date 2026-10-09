@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Reflection;
 using NeoTransmission.Forms;
 using NeoTransmission.Localization;
@@ -26,7 +26,7 @@ namespace NeoTransmission
             _windowHandle = _programForm.Handle;
             try
             {
-                _microsoftWindowsApiCodePackShell = Assembly.LoadFrom("Microsoft.WindowsAPICodePack.Shell.dll");
+                _microsoftWindowsApiCodePackShell = Assembly.LoadFrom(System.IO.Path.Combine(AppContext.BaseDirectory, "Microsoft.WindowsAPICodePack.Shell.dll"));
 
                 Type taskbarManager = _microsoftWindowsApiCodePackShell.GetType("Microsoft.WindowsAPICodePack.Taskbar.TaskbarManager");
                 _windowsTaskbar = taskbarManager.GetProperty("Instance").GetValue(taskbarManager, null);
