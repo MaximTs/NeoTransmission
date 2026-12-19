@@ -469,6 +469,18 @@
   <data name="FeedNameLabel.Text" xml:space="preserve">
     <value>Имя канала:</value>
   </data>
+  <data name="trayImageBrowse.Text" xml:space="preserve">
+    <value>Значки в области уведомлений</value>
+  </data>
+  <data name="toolbarImageBrowse.Text" xml:space="preserve">
+    <value>Значки панели инструментов</value>
+  </data>
+  <data name="stateImageBrowse.Text" xml:space="preserve">
+    <value>Значки состояния торрентов</value>
+  </data>
+  <data name="infopanelImageBrowse.Text" xml:space="preserve">
+    <value>Значки вкладок сведений</value>
+  </data>
   <data name="tabSkinSettings.Text" xml:space="preserve">
     <value>Скин</value>
   </data>

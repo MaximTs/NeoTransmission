@@ -159,6 +159,18 @@
   <data name="tabRssSettings.Text" xml:space="preserve">
     <value>Rss Feeds</value>
   </data>
+  <data name="trayImageBrowse.Text" xml:space="preserve">
+    <value>Ikony v oznamovací oblasti</value>
+  </data>
+  <data name="toolbarImageBrowse.Text" xml:space="preserve">
+    <value>Ikony na panelu nástrojů</value>
+  </data>
+  <data name="stateImageBrowse.Text" xml:space="preserve">
+    <value>Ikony stavu torrentů</value>
+  </data>
+  <data name="infopanelImageBrowse.Text" xml:space="preserve">
+    <value>Ikony karet podrobností</value>
+  </data>
   <data name="tabSkinSettings.Text" xml:space="preserve">
     <value>Skin</value>
   </data>

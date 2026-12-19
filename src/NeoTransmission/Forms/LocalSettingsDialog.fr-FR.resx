@@ -159,6 +159,18 @@
   <data name="tabRssSettings.Text" xml:space="preserve">
     <value>Flux RSS</value>
   </data>
+  <data name="trayImageBrowse.Text" xml:space="preserve">
+    <value>Icônes de la zone de notification</value>
+  </data>
+  <data name="toolbarImageBrowse.Text" xml:space="preserve">
+    <value>Icônes de la barre d’outils</value>
+  </data>
+  <data name="stateImageBrowse.Text" xml:space="preserve">
+    <value>Icônes d’état des torrents</value>
+  </data>
+  <data name="infopanelImageBrowse.Text" xml:space="preserve">
+    <value>Icônes des onglets de détails</value>
+  </data>
   <data name="tabSkinSettings.Text" xml:space="preserve">
     <value>Skin</value>
   </data>

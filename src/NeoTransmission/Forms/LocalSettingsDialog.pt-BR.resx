@@ -159,6 +159,18 @@
   <data name="tabRssSettings.Text" xml:space="preserve">
     <value>Rss Feeds</value>
   </data>
+  <data name="trayImageBrowse.Text" xml:space="preserve">
+    <value>Ícones da área de notificação</value>
+  </data>
+  <data name="toolbarImageBrowse.Text" xml:space="preserve">
+    <value>Ícones da barra de ferramentas</value>
+  </data>
+  <data name="stateImageBrowse.Text" xml:space="preserve">
+    <value>Ícones de status dos torrents</value>
+  </data>
+  <data name="infopanelImageBrowse.Text" xml:space="preserve">
+    <value>Ícones das abas de detalhes</value>
+  </data>
   <data name="tabSkinSettings.Text" xml:space="preserve">
     <value>Skin</value>
   </data>

@@ -159,6 +159,18 @@
   <data name="tabRssSettings.Text" xml:space="preserve">
     <value>RSS Feeds</value>
   </data>
+  <data name="trayImageBrowse.Text" xml:space="preserve">
+    <value>Symbole im Infobereich</value>
+  </data>
+  <data name="toolbarImageBrowse.Text" xml:space="preserve">
+    <value>Symbole der Werkzeugleiste</value>
+  </data>
+  <data name="stateImageBrowse.Text" xml:space="preserve">
+    <value>Torrent-Statussymbole</value>
+  </data>
+  <data name="infopanelImageBrowse.Text" xml:space="preserve">
+    <value>Symbole der Detailregisterkarten</value>
+  </data>
   <data name="tabSkinSettings.Text" xml:space="preserve">
     <value>Skin</value>
   </data>

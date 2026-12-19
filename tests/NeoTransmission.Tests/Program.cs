@@ -58,7 +58,6 @@ namespace NeoTransmission.Tests
             typeof(MainWindow).GetField("_taskbar", InstanceFields).SetValue(form, taskbar);
             CheckLanguages(form);
             CheckLogs(form);
-            using LocalSettingsDialog settingsDialog = new LocalSettingsDialog();
             using Form aboutDialog = (Form)Activator.CreateInstance(application.Assembly.GetType("NeoTransmission.Forms.AboutDialog"), true);
             CheckRemoval(form);
         }
@@ -137,6 +136,9 @@ namespace NeoTransmission.Tests
 
         private void CheckLanguages(MainWindow form)
         {
+            using LocalSettingsDialog settingsDialog = new LocalSettingsDialog();
+            var settingsResources = new ResourceManager(typeof(LocalSettingsDialog));
+            string[] skinControls = { "trayImageBrowse", "toolbarImageBrowse", "stateImageBrowse", "infopanelImageBrowse" };
             Type type = typeof(MainWindow);
             ToolStripMenuItem menu = (ToolStripMenuItem)type.GetField("languageToolStripMenuItem", InstanceFields).GetValue(form);
             TabControl tabs = (TabControl)type.GetField("torrentTabControl", InstanceFields).GetValue(form);
@@ -150,6 +152,14 @@ namespace NeoTransmission.Tests
                 {
                     if (item.Tag is CultureInfo itemCulture && itemCulture.Name == language)
                         item.PerformClick();
+                }
+                foreach (string name in skinControls)
+                {
+                    Control picker = settingsDialog.Controls.Find(name, true).Single();
+                    string caption = picker.Controls.OfType<GroupBox>().Single().Text;
+                    if (string.IsNullOrWhiteSpace(caption) || caption.Contains('\uFFFD') ||
+                        caption != settingsResources.GetString(name + ".Text", culture))
+                        throw new Exception($"Invalid Skin caption for {language}, {name}: {caption}");
                 }
                 foreach (TabPage tab in tabs.TabPages)
                 {
@@ -171,7 +181,16 @@ namespace NeoTransmission.Tests
             foreach (ToolStripItem item in menu.DropDownItems)
             {
                 if (item.Tag is CultureInfo culture && culture.Name != "en-US")
+                {
                     application.Assembly.GetSatelliteAssembly(culture);
+                    ResourceSet translations = settingsResources.GetResourceSet(culture, true, false);
+                    foreach (string name in skinControls)
+                    {
+                        string caption = translations?.GetString(name + ".Text");
+                        if (string.IsNullOrWhiteSpace(caption) || caption.Contains('\uFFFD'))
+                            throw new Exception($"Missing Skin translation for {culture.Name}, {name}");
+                    }
+                }
             }
             NotifyIcon icon = (NotifyIcon)type.GetField("notifyIcon", InstanceFields).GetValue(form);
             if (icon.ContextMenuStrip == null || icon.ContextMenuStrip.Items.Count == 0)

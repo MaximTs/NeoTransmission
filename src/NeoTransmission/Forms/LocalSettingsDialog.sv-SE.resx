@@ -159,6 +159,18 @@
   <data name="tabRssSettings.Text" xml:space="preserve">
     <value>Rss Feeds</value>
   </data>
+  <data name="trayImageBrowse.Text" xml:space="preserve">
+    <value>Ikoner i meddelandefältet</value>
+  </data>
+  <data name="toolbarImageBrowse.Text" xml:space="preserve">
+    <value>Ikoner i verktygsfältet</value>
+  </data>
+  <data name="stateImageBrowse.Text" xml:space="preserve">
+    <value>Statusikoner för torrenter</value>
+  </data>
+  <data name="infopanelImageBrowse.Text" xml:space="preserve">
+    <value>Ikoner på detaljflikarna</value>
+  </data>
   <data name="tabSkinSettings.Text" xml:space="preserve">
     <value>Utseende</value>
   </data>

@@ -159,6 +159,18 @@
   <data name="tabRssSettings.Text" xml:space="preserve">
     <value>Rss Feedek</value>
   </data>
+  <data name="trayImageBrowse.Text" xml:space="preserve">
+    <value>Értesítési terület ikonjai</value>
+  </data>
+  <data name="toolbarImageBrowse.Text" xml:space="preserve">
+    <value>Eszköztár ikonjai</value>
+  </data>
+  <data name="stateImageBrowse.Text" xml:space="preserve">
+    <value>Torrentállapotok ikonjai</value>
+  </data>
+  <data name="infopanelImageBrowse.Text" xml:space="preserve">
+    <value>Részletlapok ikonjai</value>
+  </data>
   <data name="tabSkinSettings.Text" xml:space="preserve">
     <value>Skin</value>
   </data>

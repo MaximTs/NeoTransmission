@@ -154,11 +154,18 @@ namespace NeoTransmission.CustomControls
             }
         }
 
+        [Browsable(true)]
+        [Localizable(true)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        public string Title
+        public override string Text
         {
-            get { return groupBox.Text; }
-            set { groupBox.Text = value; }
+            get { return base.Text; }
+            set
+            {
+                base.Text = value;
+                if (groupBox != null)
+                    groupBox.Text = value;
+            }
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]

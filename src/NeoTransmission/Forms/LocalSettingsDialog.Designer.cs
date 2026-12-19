@@ -224,6 +224,7 @@ namespace NeoTransmission.Forms
             // 
             // tabSettings
             // 
+            this.Controls.Add(this.tabSettings);
             this.tabSettings.Controls.Add(this.tabGlobalSettings);
             this.tabSettings.Controls.Add(this.tabServersSettings);
             this.tabSettings.Controls.Add(this.tabRssSettings);
@@ -1065,7 +1066,6 @@ namespace NeoTransmission.Forms
             this.trayImageBrowse.MaxHeight = 48;
             this.trayImageBrowse.MinHeight = 48;
             this.trayImageBrowse.Name = "trayImageBrowse";
-            this.trayImageBrowse.Title = "����������� ������ � ����";
             // 
             // toolbarImageBrowse
             // 
@@ -1075,7 +1075,6 @@ namespace NeoTransmission.Forms
             this.toolbarImageBrowse.MaxHeight = 32;
             this.toolbarImageBrowse.MinHeight = 16;
             this.toolbarImageBrowse.Name = "toolbarImageBrowse";
-            this.toolbarImageBrowse.Title = "����������� ������ ������������";
             // 
             // stateImageBrowse
             // 
@@ -1085,7 +1084,6 @@ namespace NeoTransmission.Forms
             this.stateImageBrowse.MaxHeight = 16;
             this.stateImageBrowse.MinHeight = 16;
             this.stateImageBrowse.Name = "stateImageBrowse";
-            this.stateImageBrowse.Title = "����������� ���������";
             // 
             // infopanelImageBrowse
             // 
@@ -1095,7 +1093,6 @@ namespace NeoTransmission.Forms
             this.infopanelImageBrowse.MaxHeight = 16;
             this.infopanelImageBrowse.MinHeight = 16;
             this.infopanelImageBrowse.Name = "infopanelImageBrowse";
-            this.infopanelImageBrowse.Title = "����������� �������������� ������ ��������";
             // 
             // openImageFileDialog
             // 
@@ -1109,7 +1106,6 @@ namespace NeoTransmission.Forms
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.CloseDialogButton;
-            this.Controls.Add(this.tabSettings);
             this.Controls.Add(this.SaveAndConnectButton);
             this.Controls.Add(this.SaveButton);
             this.Controls.Add(this.CloseDialogButton);

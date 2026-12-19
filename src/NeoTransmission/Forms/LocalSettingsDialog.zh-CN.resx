@@ -159,6 +159,18 @@
   <data name="tabRssSettings.Text" xml:space="preserve">
     <value>RSS源</value>
   </data>
+  <data name="trayImageBrowse.Text" xml:space="preserve">
+    <value>系统托盘图标</value>
+  </data>
+  <data name="toolbarImageBrowse.Text" xml:space="preserve">
+    <value>工具栏图标</value>
+  </data>
+  <data name="stateImageBrowse.Text" xml:space="preserve">
+    <value>种子状态图标</value>
+  </data>
+  <data name="infopanelImageBrowse.Text" xml:space="preserve">
+    <value>详情选项卡图标</value>
+  </data>
   <data name="tabSkinSettings.Text" xml:space="preserve">
     <value>皮肤</value>
   </data>

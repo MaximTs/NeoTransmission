@@ -1425,6 +1425,18 @@
   <data name="tabSkinSettings.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
   </data>
+  <data name="trayImageBrowse.Text" xml:space="preserve">
+    <value>System tray icons</value>
+  </data>
+  <data name="toolbarImageBrowse.Text" xml:space="preserve">
+    <value>Toolbar icons</value>
+  </data>
+  <data name="stateImageBrowse.Text" xml:space="preserve">
+    <value>Torrent status icons</value>
+  </data>
+  <data name="infopanelImageBrowse.Text" xml:space="preserve">
+    <value>Details tab icons</value>
+  </data>
   <data name="tabSkinSettings.Text" xml:space="preserve">
     <value>Skin</value>
   </data>
@@ -1485,18 +1497,6 @@
   <data name="groupAutoConnect.Text" xml:space="preserve">
     <value>Auto connect</value>
   </data>
-  <data name="&gt;&gt;groupAutoConnect.Name" xml:space="preserve">
-    <value>groupAutoConnect</value>
-  </data>
-  <data name="&gt;&gt;groupAutoConnect.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupAutoConnect.Parent" xml:space="preserve">
-    <value>tabGlobalSettings</value>
-  </data>
-  <data name="&gt;&gt;groupAutoConnect.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="AutoConnectComboBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>15, 23</value>
   </data>
@@ -1504,18 +1504,6 @@
     <value>182, 21</value>
   </data>
   <data name="AutoConnectComboBox.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;AutoConnectComboBox.Name" xml:space="preserve">
-    <value>AutoConnectComboBox</value>
-  </data>
-  <data name="&gt;&gt;AutoConnectComboBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;AutoConnectComboBox.Parent" xml:space="preserve">
-    <value>groupAutoConnect</value>
-  </data>
-  <data name="&gt;&gt;AutoConnectComboBox.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="&gt;&gt;CurrentProfileComboBox.Name" xml:space="preserve">
@@ -1542,18 +1530,6 @@
   <data name="groupCurrentProfile.Text" xml:space="preserve">
     <value>Current profile</value>
   </data>
-  <data name="&gt;&gt;groupCurrentProfile.Name" xml:space="preserve">
-    <value>groupCurrentProfile</value>
-  </data>
-  <data name="&gt;&gt;groupCurrentProfile.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupCurrentProfile.Parent" xml:space="preserve">
-    <value>tabGlobalSettings</value>
-  </data>
-  <data name="&gt;&gt;groupCurrentProfile.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="CurrentProfileComboBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>15, 23</value>
   </data>
@@ -1561,18 +1537,6 @@
     <value>181, 21</value>
   </data>
   <data name="CurrentProfileComboBox.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;CurrentProfileComboBox.Name" xml:space="preserve">
-    <value>CurrentProfileComboBox</value>
-  </data>
-  <data name="&gt;&gt;CurrentProfileComboBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;CurrentProfileComboBox.Parent" xml:space="preserve">
-    <value>groupCurrentProfile</value>
-  </data>
-  <data name="&gt;&gt;CurrentProfileComboBox.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="&gt;&gt;PlinkPathButton.Name" xml:space="preserve">
@@ -1611,18 +1575,6 @@
   <data name="groupPlinkPath.Text" xml:space="preserve">
     <value>plink.exe or ssh.exe:</value>
   </data>
-  <data name="&gt;&gt;groupPlinkPath.Name" xml:space="preserve">
-    <value>groupPlinkPath</value>
-  </data>
-  <data name="&gt;&gt;groupPlinkPath.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupPlinkPath.Parent" xml:space="preserve">
-    <value>tabGlobalSettings</value>
-  </data>
-  <data name="&gt;&gt;groupPlinkPath.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="PlinkPathButton.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -1638,18 +1590,6 @@
   <data name="PlinkPathButton.Text" xml:space="preserve">
     <value>Browse</value>
   </data>
-  <data name="&gt;&gt;PlinkPathButton.Name" xml:space="preserve">
-    <value>PlinkPathButton</value>
-  </data>
-  <data name="&gt;&gt;PlinkPathButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PlinkPathButton.Parent" xml:space="preserve">
-    <value>groupPlinkPath</value>
-  </data>
-  <data name="&gt;&gt;PlinkPathButton.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="PlinkPathTextBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 19</value>
   </data>
@@ -1658,18 +1598,6 @@
   </data>
   <data name="PlinkPathTextBox.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
-  </data>
-  <data name="&gt;&gt;PlinkPathTextBox.Name" xml:space="preserve">
-    <value>PlinkPathTextBox</value>
-  </data>
-  <data name="&gt;&gt;PlinkPathTextBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PlinkPathTextBox.Parent" xml:space="preserve">
-    <value>groupPlinkPath</value>
-  </data>
-  <data name="&gt;&gt;PlinkPathTextBox.ZOrder" xml:space="preserve">
-    <value>1</value>
   </data>
   <data name="&gt;&gt;useLocalCookiesWarningButton.Name" xml:space="preserve">
     <value>useLocalCookiesWarningButton</value>
@@ -1827,18 +1755,6 @@
   <data name="groupBehavior.Text" xml:space="preserve">
     <value>Behavior</value>
   </data>
-  <data name="&gt;&gt;groupBehavior.Name" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;groupBehavior.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupBehavior.Parent" xml:space="preserve">
-    <value>tabGlobalSettings</value>
-  </data>
-  <data name="&gt;&gt;groupBehavior.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
   <data name="useLocalCookiesWarningButton.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Center</value>
   </data>
@@ -1860,18 +1776,6 @@
   <data name="useLocalCookiesWarningButton.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="&gt;&gt;useLocalCookiesWarningButton.Name" xml:space="preserve">
-    <value>useLocalCookiesWarningButton</value>
-  </data>
-  <data name="&gt;&gt;useLocalCookiesWarningButton.Type" xml:space="preserve">
-    <value>NeoTransmission.CustomControls.USButton, NeoTransmission, Version=3.25.6779.39145, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;useLocalCookiesWarningButton.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;useLocalCookiesWarningButton.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="useLocalCookiesCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -1890,18 +1794,6 @@
   <data name="useLocalCookiesCheckBox.Text" xml:space="preserve">
     <value>Use local cookies</value>
   </data>
-  <data name="&gt;&gt;useLocalCookiesCheckBox.Name" xml:space="preserve">
-    <value>useLocalCookiesCheckBox</value>
-  </data>
-  <data name="&gt;&gt;useLocalCookiesCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;useLocalCookiesCheckBox.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;useLocalCookiesCheckBox.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="AutoUpdateGeoipCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -1919,18 +1811,6 @@
   </data>
   <data name="AutoUpdateGeoipCheckBox.Text" xml:space="preserve">
     <value>Auto update GeoIp database</value>
-  </data>
-  <data name="&gt;&gt;AutoUpdateGeoipCheckBox.Name" xml:space="preserve">
-    <value>AutoUpdateGeoipCheckBox</value>
-  </data>
-  <data name="&gt;&gt;AutoUpdateGeoipCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;AutoUpdateGeoipCheckBox.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;AutoUpdateGeoipCheckBox.ZOrder" xml:space="preserve">
-    <value>2</value>
   </data>
   <data name="&gt;&gt;ColorTrayIconCheckBox.Name" xml:space="preserve">
     <value>ColorTrayIconCheckBox</value>
@@ -2001,18 +1881,6 @@
   <data name="TrayGroupBox.TabIndex" type="System.Int32, mscorlib">
     <value>11</value>
   </data>
-  <data name="&gt;&gt;TrayGroupBox.Name" xml:space="preserve">
-    <value>TrayGroupBox</value>
-  </data>
-  <data name="&gt;&gt;TrayGroupBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;TrayGroupBox.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;TrayGroupBox.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
   <data name="ColorTrayIconCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2030,18 +1898,6 @@
   </data>
   <data name="ColorTrayIconCheckBox.Text" xml:space="preserve">
     <value>Color tray icon</value>
-  </data>
-  <data name="&gt;&gt;ColorTrayIconCheckBox.Name" xml:space="preserve">
-    <value>ColorTrayIconCheckBox</value>
-  </data>
-  <data name="&gt;&gt;ColorTrayIconCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;ColorTrayIconCheckBox.Parent" xml:space="preserve">
-    <value>TrayGroupBox</value>
-  </data>
-  <data name="&gt;&gt;ColorTrayIconCheckBox.ZOrder" xml:space="preserve">
-    <value>0</value>
   </data>
   <data name="notificationOnCompletionCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2061,18 +1917,6 @@
   <data name="notificationOnCompletionCheckBox.Text" xml:space="preserve">
     <value>Notification on completion</value>
   </data>
-  <data name="&gt;&gt;notificationOnCompletionCheckBox.Name" xml:space="preserve">
-    <value>notificationOnCompletionCheckBox</value>
-  </data>
-  <data name="&gt;&gt;notificationOnCompletionCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;notificationOnCompletionCheckBox.Parent" xml:space="preserve">
-    <value>TrayGroupBox</value>
-  </data>
-  <data name="&gt;&gt;notificationOnCompletionCheckBox.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="notificationOnAdditionCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2090,18 +1934,6 @@
   </data>
   <data name="notificationOnAdditionCheckBox.Text" xml:space="preserve">
     <value>Notification on addition</value>
-  </data>
-  <data name="&gt;&gt;notificationOnAdditionCheckBox.Name" xml:space="preserve">
-    <value>notificationOnAdditionCheckBox</value>
-  </data>
-  <data name="&gt;&gt;notificationOnAdditionCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;notificationOnAdditionCheckBox.Parent" xml:space="preserve">
-    <value>TrayGroupBox</value>
-  </data>
-  <data name="&gt;&gt;notificationOnAdditionCheckBox.ZOrder" xml:space="preserve">
-    <value>2</value>
   </data>
   <data name="minimizeOnCloseCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2121,18 +1953,6 @@
   <data name="minimizeOnCloseCheckBox.Text" xml:space="preserve">
     <value>Minimize on close</value>
   </data>
-  <data name="&gt;&gt;minimizeOnCloseCheckBox.Name" xml:space="preserve">
-    <value>minimizeOnCloseCheckBox</value>
-  </data>
-  <data name="&gt;&gt;minimizeOnCloseCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;minimizeOnCloseCheckBox.Parent" xml:space="preserve">
-    <value>TrayGroupBox</value>
-  </data>
-  <data name="&gt;&gt;minimizeOnCloseCheckBox.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
   <data name="MinToTrayCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2150,18 +1970,6 @@
   </data>
   <data name="MinToTrayCheckBox.Text" xml:space="preserve">
     <value>Enable tray icon</value>
-  </data>
-  <data name="&gt;&gt;MinToTrayCheckBox.Name" xml:space="preserve">
-    <value>MinToTrayCheckBox</value>
-  </data>
-  <data name="&gt;&gt;MinToTrayCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;MinToTrayCheckBox.Parent" xml:space="preserve">
-    <value>TrayGroupBox</value>
-  </data>
-  <data name="&gt;&gt;MinToTrayCheckBox.ZOrder" xml:space="preserve">
-    <value>4</value>
   </data>
   <data name="StartOnSystemCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2181,18 +1989,6 @@
   <data name="StartOnSystemCheckBox.Text" xml:space="preserve">
     <value>Start on system startup</value>
   </data>
-  <data name="&gt;&gt;StartOnSystemCheckBox.Name" xml:space="preserve">
-    <value>StartOnSystemCheckBox</value>
-  </data>
-  <data name="&gt;&gt;StartOnSystemCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;StartOnSystemCheckBox.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;StartOnSystemCheckBox.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
   <data name="UpdateToBetaCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2210,18 +2006,6 @@
   </data>
   <data name="UpdateToBetaCheckBox.Text" xml:space="preserve">
     <value>Update to beta versions</value>
-  </data>
-  <data name="&gt;&gt;UpdateToBetaCheckBox.Name" xml:space="preserve">
-    <value>UpdateToBetaCheckBox</value>
-  </data>
-  <data name="&gt;&gt;UpdateToBetaCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;UpdateToBetaCheckBox.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;UpdateToBetaCheckBox.ZOrder" xml:space="preserve">
-    <value>5</value>
   </data>
   <data name="DontSavePasswordsCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2241,18 +2025,6 @@
   <data name="DontSavePasswordsCheckBox.Text" xml:space="preserve">
     <value>Don't save passwords</value>
   </data>
-  <data name="&gt;&gt;DontSavePasswordsCheckBox.Name" xml:space="preserve">
-    <value>DontSavePasswordsCheckBox</value>
-  </data>
-  <data name="&gt;&gt;DontSavePasswordsCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;DontSavePasswordsCheckBox.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;DontSavePasswordsCheckBox.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
   <data name="defaultActionComboBox.Items" xml:space="preserve">
     <value>Torrent Properties</value>
   </data>
@@ -2271,18 +2043,6 @@
   <data name="defaultActionComboBox.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
   </data>
-  <data name="&gt;&gt;defaultActionComboBox.Name" xml:space="preserve">
-    <value>defaultActionComboBox</value>
-  </data>
-  <data name="&gt;&gt;defaultActionComboBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;defaultActionComboBox.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;defaultActionComboBox.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
   <data name="defaultActionLabel.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2297,18 +2057,6 @@
   </data>
   <data name="defaultActionLabel.Text" xml:space="preserve">
     <value>Default Action:</value>
-  </data>
-  <data name="&gt;&gt;defaultActionLabel.Name" xml:space="preserve">
-    <value>defaultActionLabel</value>
-  </data>
-  <data name="&gt;&gt;defaultActionLabel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;defaultActionLabel.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;defaultActionLabel.ZOrder" xml:space="preserve">
-    <value>8</value>
   </data>
   <data name="DeleteTorrentCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2328,18 +2076,6 @@
   <data name="DeleteTorrentCheckBox.Text" xml:space="preserve">
     <value>Delete torrent when adding</value>
   </data>
-  <data name="&gt;&gt;DeleteTorrentCheckBox.Name" xml:space="preserve">
-    <value>DeleteTorrentCheckBox</value>
-  </data>
-  <data name="&gt;&gt;DeleteTorrentCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;DeleteTorrentCheckBox.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;DeleteTorrentCheckBox.ZOrder" xml:space="preserve">
-    <value>9</value>
-  </data>
   <data name="AutoCheckUpdateCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2357,18 +2093,6 @@
   </data>
   <data name="AutoCheckUpdateCheckBox.Text" xml:space="preserve">
     <value>Check for update at startup</value>
-  </data>
-  <data name="&gt;&gt;AutoCheckUpdateCheckBox.Name" xml:space="preserve">
-    <value>AutoCheckUpdateCheckBox</value>
-  </data>
-  <data name="&gt;&gt;AutoCheckUpdateCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;AutoCheckUpdateCheckBox.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;AutoCheckUpdateCheckBox.ZOrder" xml:space="preserve">
-    <value>10</value>
   </data>
   <data name="UploadPromptCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2388,18 +2112,6 @@
   <data name="UploadPromptCheckBox.Text" xml:space="preserve">
     <value>Show options when adding torrent</value>
   </data>
-  <data name="&gt;&gt;UploadPromptCheckBox.Name" xml:space="preserve">
-    <value>UploadPromptCheckBox</value>
-  </data>
-  <data name="&gt;&gt;UploadPromptCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;UploadPromptCheckBox.Parent" xml:space="preserve">
-    <value>groupBehavior</value>
-  </data>
-  <data name="&gt;&gt;UploadPromptCheckBox.ZOrder" xml:space="preserve">
-    <value>11</value>
-  </data>
   <data name="ClearPasswordCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2417,18 +2129,6 @@
   </data>
   <data name="ClearPasswordCheckBox.Text" xml:space="preserve">
     <value>Clear the password at save</value>
-  </data>
-  <data name="&gt;&gt;ClearPasswordCheckBox.Name" xml:space="preserve">
-    <value>ClearPasswordCheckBox</value>
-  </data>
-  <data name="&gt;&gt;ClearPasswordCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;ClearPasswordCheckBox.Parent" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="&gt;&gt;ClearPasswordCheckBox.ZOrder" xml:space="preserve">
-    <value>0</value>
   </data>
   <data name="label5.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2448,18 +2148,6 @@
   <data name="label5.Text" xml:space="preserve">
     <value>Password:</value>
   </data>
-  <data name="&gt;&gt;label5.Name" xml:space="preserve">
-    <value>label5</value>
-  </data>
-  <data name="&gt;&gt;label5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label5.Parent" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="&gt;&gt;label5.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="EnableAuthCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2477,18 +2165,6 @@
   </data>
   <data name="EnableAuthCheckBox.Text" xml:space="preserve">
     <value>Enable authentication</value>
-  </data>
-  <data name="&gt;&gt;EnableAuthCheckBox.Name" xml:space="preserve">
-    <value>EnableAuthCheckBox</value>
-  </data>
-  <data name="&gt;&gt;EnableAuthCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;EnableAuthCheckBox.Parent" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="&gt;&gt;EnableAuthCheckBox.ZOrder" xml:space="preserve">
-    <value>2</value>
   </data>
   <data name="label4.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2508,18 +2184,6 @@
   <data name="label4.Text" xml:space="preserve">
     <value>User:</value>
   </data>
-  <data name="&gt;&gt;label4.Name" xml:space="preserve">
-    <value>label4</value>
-  </data>
-  <data name="&gt;&gt;label4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label4.Parent" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
   <data name="PassField.Location" type="System.Drawing.Point, System.Drawing">
     <value>84, 44</value>
   </data>
@@ -2532,18 +2196,6 @@
   <data name="PassField.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
   </data>
-  <data name="&gt;&gt;PassField.Name" xml:space="preserve">
-    <value>PassField</value>
-  </data>
-  <data name="&gt;&gt;PassField.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PassField.Parent" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="&gt;&gt;PassField.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
   <data name="UserField.Location" type="System.Drawing.Point, System.Drawing">
     <value>84, 18</value>
   </data>
@@ -2552,18 +2204,6 @@
   </data>
   <data name="UserField.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
-  </data>
-  <data name="&gt;&gt;UserField.Name" xml:space="preserve">
-    <value>UserField</value>
-  </data>
-  <data name="&gt;&gt;UserField.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;UserField.Parent" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="&gt;&gt;UserField.ZOrder" xml:space="preserve">
-    <value>5</value>
   </data>
   <data name="ClearProxyPasswordCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2583,18 +2223,6 @@
   <data name="ClearProxyPasswordCheckBox.Text" xml:space="preserve">
     <value>Clear the password at save</value>
   </data>
-  <data name="&gt;&gt;ClearProxyPasswordCheckBox.Name" xml:space="preserve">
-    <value>ClearProxyPasswordCheckBox</value>
-  </data>
-  <data name="&gt;&gt;ClearProxyPasswordCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;ClearProxyPasswordCheckBox.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;ClearProxyPasswordCheckBox.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="ProxyAuthEnableCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2612,18 +2240,6 @@
   </data>
   <data name="ProxyAuthEnableCheckBox.Text" xml:space="preserve">
     <value>Authenticate</value>
-  </data>
-  <data name="&gt;&gt;ProxyAuthEnableCheckBox.Name" xml:space="preserve">
-    <value>ProxyAuthEnableCheckBox</value>
-  </data>
-  <data name="&gt;&gt;ProxyAuthEnableCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;ProxyAuthEnableCheckBox.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;ProxyAuthEnableCheckBox.ZOrder" xml:space="preserve">
-    <value>1</value>
   </data>
   <data name="label6.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2643,18 +2259,6 @@
   <data name="label6.Text" xml:space="preserve">
     <value>Host:</value>
   </data>
-  <data name="&gt;&gt;label6.Name" xml:space="preserve">
-    <value>label6</value>
-  </data>
-  <data name="&gt;&gt;label6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label6.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;label6.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="label8.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2673,18 +2277,6 @@
   <data name="label8.Text" xml:space="preserve">
     <value>User:</value>
   </data>
-  <data name="&gt;&gt;label8.Name" xml:space="preserve">
-    <value>label8</value>
-  </data>
-  <data name="&gt;&gt;label8.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label8.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;label8.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
   <data name="EnableProxyCombo.Items" xml:space="preserve">
     <value>Auto</value>
   </data>
@@ -2701,18 +2293,6 @@
     <value>83, 21</value>
   </data>
   <data name="EnableProxyCombo.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
-  </data>
-  <data name="&gt;&gt;EnableProxyCombo.Name" xml:space="preserve">
-    <value>EnableProxyCombo</value>
-  </data>
-  <data name="&gt;&gt;EnableProxyCombo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;EnableProxyCombo.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;EnableProxyCombo.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
   <data name="label9.AutoSize" type="System.Boolean, mscorlib">
@@ -2733,18 +2313,6 @@
   <data name="label9.Text" xml:space="preserve">
     <value>Password:</value>
   </data>
-  <data name="&gt;&gt;label9.Name" xml:space="preserve">
-    <value>label9</value>
-  </data>
-  <data name="&gt;&gt;label9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label9.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;label9.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
   <data name="ProxyPortField.Location" type="System.Drawing.Point, System.Drawing">
     <value>87, 43</value>
   </data>
@@ -2753,18 +2321,6 @@
   </data>
   <data name="ProxyPortField.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
-  </data>
-  <data name="&gt;&gt;ProxyPortField.Name" xml:space="preserve">
-    <value>ProxyPortField</value>
-  </data>
-  <data name="&gt;&gt;ProxyPortField.Type" xml:space="preserve">
-    <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;ProxyPortField.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;ProxyPortField.ZOrder" xml:space="preserve">
-    <value>6</value>
   </data>
   <data name="label7.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2784,18 +2340,6 @@
   <data name="label7.Text" xml:space="preserve">
     <value>Port:</value>
   </data>
-  <data name="&gt;&gt;label7.Name" xml:space="preserve">
-    <value>label7</value>
-  </data>
-  <data name="&gt;&gt;label7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label7.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
   <data name="ProxyHostField.Location" type="System.Drawing.Point, System.Drawing">
     <value>87, 17</value>
   </data>
@@ -2805,18 +2349,6 @@
   <data name="ProxyHostField.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
   </data>
-  <data name="&gt;&gt;ProxyHostField.Name" xml:space="preserve">
-    <value>ProxyHostField</value>
-  </data>
-  <data name="&gt;&gt;ProxyHostField.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;ProxyHostField.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;ProxyHostField.ZOrder" xml:space="preserve">
-    <value>8</value>
-  </data>
   <data name="ProxyUserField.Location" type="System.Drawing.Point, System.Drawing">
     <value>87, 70</value>
   </data>
@@ -2825,18 +2357,6 @@
   </data>
   <data name="ProxyUserField.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
-  </data>
-  <data name="&gt;&gt;ProxyUserField.Name" xml:space="preserve">
-    <value>ProxyUserField</value>
-  </data>
-  <data name="&gt;&gt;ProxyUserField.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;ProxyUserField.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;ProxyUserField.ZOrder" xml:space="preserve">
-    <value>9</value>
   </data>
   <data name="ProxyPassField.Location" type="System.Drawing.Point, System.Drawing">
     <value>87, 96</value>
@@ -2849,18 +2369,6 @@
   </data>
   <data name="ProxyPassField.TabIndex" type="System.Int32, mscorlib">
     <value>9</value>
-  </data>
-  <data name="&gt;&gt;ProxyPassField.Name" xml:space="preserve">
-    <value>ProxyPassField</value>
-  </data>
-  <data name="&gt;&gt;ProxyPassField.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;ProxyPassField.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;ProxyPassField.ZOrder" xml:space="preserve">
-    <value>10</value>
   </data>
   <data name="label15.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2880,18 +2388,6 @@
   <data name="label15.Text" xml:space="preserve">
     <value>Help: </value>
   </data>
-  <data name="&gt;&gt;label15.Name" xml:space="preserve">
-    <value>label15</value>
-  </data>
-  <data name="&gt;&gt;label15.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label15.Parent" xml:space="preserve">
-    <value>tabPage5</value>
-  </data>
-  <data name="&gt;&gt;label15.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="linkLabel1.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -2909,18 +2405,6 @@
   </data>
   <data name="linkLabel1.Text" xml:space="preserve">
     <value>http://code.google.com/p/transmission-remote-dotnet/wiki/SSH</value>
-  </data>
-  <data name="&gt;&gt;linkLabel1.Name" xml:space="preserve">
-    <value>linkLabel1</value>
-  </data>
-  <data name="&gt;&gt;linkLabel1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.LinkLabel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;linkLabel1.Parent" xml:space="preserve">
-    <value>tabPage5</value>
-  </data>
-  <data name="&gt;&gt;linkLabel1.ZOrder" xml:space="preserve">
-    <value>1</value>
   </data>
   <data name="label13.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2940,18 +2424,6 @@
   <data name="label13.Text" xml:space="preserve">
     <value>Command: </value>
   </data>
-  <data name="&gt;&gt;label13.Name" xml:space="preserve">
-    <value>label13</value>
-  </data>
-  <data name="&gt;&gt;label13.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label13.Parent" xml:space="preserve">
-    <value>tabPage5</value>
-  </data>
-  <data name="&gt;&gt;label13.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="PlinkCmdTextBox.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -2963,18 +2435,6 @@
   </data>
   <data name="PlinkCmdTextBox.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
-  </data>
-  <data name="&gt;&gt;PlinkCmdTextBox.Name" xml:space="preserve">
-    <value>PlinkCmdTextBox</value>
-  </data>
-  <data name="&gt;&gt;PlinkCmdTextBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PlinkCmdTextBox.Parent" xml:space="preserve">
-    <value>tabPage5</value>
-  </data>
-  <data name="&gt;&gt;PlinkCmdTextBox.ZOrder" xml:space="preserve">
-    <value>3</value>
   </data>
   <data name="PlinkEnableCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2997,18 +2457,6 @@
   <data name="PlinkEnableCheckBox.Text" xml:space="preserve">
     <value>Display remote command button</value>
   </data>
-  <data name="&gt;&gt;PlinkEnableCheckBox.Name" xml:space="preserve">
-    <value>PlinkEnableCheckBox</value>
-  </data>
-  <data name="&gt;&gt;PlinkEnableCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PlinkEnableCheckBox.Parent" xml:space="preserve">
-    <value>tabPage5</value>
-  </data>
-  <data name="&gt;&gt;PlinkEnableCheckBox.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
   <data name="ClearDestPathHistoryButton.Location" type="System.Drawing.Point, System.Drawing">
     <value>10, 88</value>
   </data>
@@ -3020,18 +2468,6 @@
   </data>
   <data name="ClearDestPathHistoryButton.Text" xml:space="preserve">
     <value>Clear path history</value>
-  </data>
-  <data name="&gt;&gt;ClearDestPathHistoryButton.Name" xml:space="preserve">
-    <value>ClearDestPathHistoryButton</value>
-  </data>
-  <data name="&gt;&gt;ClearDestPathHistoryButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;ClearDestPathHistoryButton.Parent" xml:space="preserve">
-    <value>tabPage6</value>
-  </data>
-  <data name="&gt;&gt;ClearDestPathHistoryButton.ZOrder" xml:space="preserve">
-    <value>0</value>
   </data>
   <data name="StartPausedCheckBox.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -3051,18 +2487,6 @@
   <data name="StartPausedCheckBox.Text" xml:space="preserve">
     <value>Start torrents paused</value>
   </data>
-  <data name="&gt;&gt;StartPausedCheckBox.Name" xml:space="preserve">
-    <value>StartPausedCheckBox</value>
-  </data>
-  <data name="&gt;&gt;StartPausedCheckBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;StartPausedCheckBox.Parent" xml:space="preserve">
-    <value>tabPage6</value>
-  </data>
-  <data name="&gt;&gt;StartPausedCheckBox.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="customPathTextBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>182, 62</value>
   </data>
@@ -3071,18 +2495,6 @@
   </data>
   <data name="customPathTextBox.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
-  </data>
-  <data name="&gt;&gt;customPathTextBox.Name" xml:space="preserve">
-    <value>customPathTextBox</value>
-  </data>
-  <data name="&gt;&gt;customPathTextBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;customPathTextBox.Parent" xml:space="preserve">
-    <value>tabPage6</value>
-  </data>
-  <data name="&gt;&gt;customPathTextBox.ZOrder" xml:space="preserve">
-    <value>2</value>
   </data>
   <data name="label12.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -3098,18 +2510,6 @@
   </data>
   <data name="label12.Text" xml:space="preserve">
     <value>Custom rpc path:</value>
-  </data>
-  <data name="&gt;&gt;label12.Name" xml:space="preserve">
-    <value>label12</value>
-  </data>
-  <data name="&gt;&gt;label12.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label12.Parent" xml:space="preserve">
-    <value>tabPage6</value>
-  </data>
-  <data name="&gt;&gt;label12.ZOrder" xml:space="preserve">
-    <value>3</value>
   </data>
   <data name="label17.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -3129,18 +2529,6 @@
   <data name="label17.Text" xml:space="preserve">
     <value>Download limit menu items:</value>
   </data>
-  <data name="&gt;&gt;label17.Name" xml:space="preserve">
-    <value>label17</value>
-  </data>
-  <data name="&gt;&gt;label17.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label17.Parent" xml:space="preserve">
-    <value>tabPage6</value>
-  </data>
-  <data name="&gt;&gt;label17.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
   <data name="label16.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -3159,18 +2547,6 @@
   <data name="label16.Text" xml:space="preserve">
     <value>Upload limit menu items:</value>
   </data>
-  <data name="&gt;&gt;label16.Name" xml:space="preserve">
-    <value>label16</value>
-  </data>
-  <data name="&gt;&gt;label16.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label16.Parent" xml:space="preserve">
-    <value>tabPage6</value>
-  </data>
-  <data name="&gt;&gt;label16.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
   <data name="downloadLimitItems.Location" type="System.Drawing.Point, System.Drawing">
     <value>182, 36</value>
   </data>
@@ -3180,18 +2556,6 @@
   <data name="downloadLimitItems.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
   </data>
-  <data name="&gt;&gt;downloadLimitItems.Name" xml:space="preserve">
-    <value>downloadLimitItems</value>
-  </data>
-  <data name="&gt;&gt;downloadLimitItems.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;downloadLimitItems.Parent" xml:space="preserve">
-    <value>tabPage6</value>
-  </data>
-  <data name="&gt;&gt;downloadLimitItems.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
   <data name="uploadLimitItems.Location" type="System.Drawing.Point, System.Drawing">
     <value>182, 10</value>
   </data>
@@ -3200,18 +2564,6 @@
   </data>
   <data name="uploadLimitItems.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
-  </data>
-  <data name="&gt;&gt;uploadLimitItems.Name" xml:space="preserve">
-    <value>uploadLimitItems</value>
-  </data>
-  <data name="&gt;&gt;uploadLimitItems.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;uploadLimitItems.Parent" xml:space="preserve">
-    <value>tabPage6</value>
-  </data>
-  <data name="&gt;&gt;uploadLimitItems.ZOrder" xml:space="preserve">
-    <value>7</value>
   </data>
   <data name="&gt;&gt;MappingHelpButton.Name" xml:space="preserve">
     <value>MappingHelpButton</value>
@@ -3297,18 +2649,6 @@
   <data name="groupBox1.Text" xml:space="preserve">
     <value>New mapping:</value>
   </data>
-  <data name="&gt;&gt;groupBox1.Name" xml:space="preserve">
-    <value>groupBox1</value>
-  </data>
-  <data name="&gt;&gt;groupBox1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupBox1.Parent" xml:space="preserve">
-    <value>tabSamba</value>
-  </data>
-  <data name="&gt;&gt;groupBox1.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="MappingHelpButton.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Center</value>
   </data>
@@ -3322,18 +2662,6 @@
     <value>16, 16</value>
   </data>
   <data name="MappingHelpButton.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;MappingHelpButton.Name" xml:space="preserve">
-    <value>MappingHelpButton</value>
-  </data>
-  <data name="&gt;&gt;MappingHelpButton.Type" xml:space="preserve">
-    <value>NeoTransmission.CustomControls.USButton, NeoTransmission, Version=3.25.6779.39145, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;MappingHelpButton.Parent" xml:space="preserve">
-    <value>groupBox1</value>
-  </data>
-  <data name="&gt;&gt;MappingHelpButton.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="label11.AutoSize" type="System.Boolean, mscorlib">
@@ -3354,18 +2682,6 @@
   <data name="label11.Text" xml:space="preserve">
     <value>Remote path prefix:</value>
   </data>
-  <data name="&gt;&gt;label11.Name" xml:space="preserve">
-    <value>label11</value>
-  </data>
-  <data name="&gt;&gt;label11.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label11.Parent" xml:space="preserve">
-    <value>groupBox1</value>
-  </data>
-  <data name="&gt;&gt;label11.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="AddShareButton.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -3384,18 +2700,6 @@
   <data name="AddShareButton.Text" xml:space="preserve">
     <value>Add</value>
   </data>
-  <data name="&gt;&gt;AddShareButton.Name" xml:space="preserve">
-    <value>AddShareButton</value>
-  </data>
-  <data name="&gt;&gt;AddShareButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;AddShareButton.Parent" xml:space="preserve">
-    <value>groupBox1</value>
-  </data>
-  <data name="&gt;&gt;AddShareButton.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="UnixPathPrefixTextBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>9, 33</value>
   </data>
@@ -3404,18 +2708,6 @@
   </data>
   <data name="UnixPathPrefixTextBox.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
-  </data>
-  <data name="&gt;&gt;UnixPathPrefixTextBox.Name" xml:space="preserve">
-    <value>UnixPathPrefixTextBox</value>
-  </data>
-  <data name="&gt;&gt;UnixPathPrefixTextBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;UnixPathPrefixTextBox.Parent" xml:space="preserve">
-    <value>groupBox1</value>
-  </data>
-  <data name="&gt;&gt;UnixPathPrefixTextBox.ZOrder" xml:space="preserve">
-    <value>3</value>
   </data>
   <data name="label14.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -3435,18 +2727,6 @@
   <data name="label14.Text" xml:space="preserve">
     <value>Local path:</value>
   </data>
-  <data name="&gt;&gt;label14.Name" xml:space="preserve">
-    <value>label14</value>
-  </data>
-  <data name="&gt;&gt;label14.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label14.Parent" xml:space="preserve">
-    <value>groupBox1</value>
-  </data>
-  <data name="&gt;&gt;label14.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
   <data name="SambaShareTextBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>9, 72</value>
   </data>
@@ -3455,18 +2735,6 @@
   </data>
   <data name="SambaShareTextBox.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
-  </data>
-  <data name="&gt;&gt;SambaShareTextBox.Name" xml:space="preserve">
-    <value>SambaShareTextBox</value>
-  </data>
-  <data name="&gt;&gt;SambaShareTextBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;SambaShareTextBox.Parent" xml:space="preserve">
-    <value>groupBox1</value>
-  </data>
-  <data name="&gt;&gt;SambaShareTextBox.ZOrder" xml:space="preserve">
-    <value>5</value>
   </data>
   <data name="RemoveShareButton.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -3486,18 +2754,6 @@
   <data name="RemoveShareButton.Text" xml:space="preserve">
     <value>Remove</value>
   </data>
-  <data name="&gt;&gt;RemoveShareButton.Name" xml:space="preserve">
-    <value>RemoveShareButton</value>
-  </data>
-  <data name="&gt;&gt;RemoveShareButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;RemoveShareButton.Parent" xml:space="preserve">
-    <value>tabSamba</value>
-  </data>
-  <data name="&gt;&gt;RemoveShareButton.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="listSambaShareMappings.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 6</value>
   </data>
@@ -3506,18 +2762,6 @@
   </data>
   <data name="listSambaShareMappings.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
-  </data>
-  <data name="&gt;&gt;listSambaShareMappings.Name" xml:space="preserve">
-    <value>listSambaShareMappings</value>
-  </data>
-  <data name="&gt;&gt;listSambaShareMappings.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ListBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;listSambaShareMappings.Parent" xml:space="preserve">
-    <value>tabSamba</value>
-  </data>
-  <data name="&gt;&gt;listSambaShareMappings.ZOrder" xml:space="preserve">
-    <value>2</value>
   </data>
   <data name="addServerToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>152, 22</value>
@@ -3541,18 +2785,6 @@
     <value>439, 285</value>
   </data>
   <data name="listRssFeeds.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;listRssFeeds.Name" xml:space="preserve">
-    <value>listRssFeeds</value>
-  </data>
-  <data name="&gt;&gt;listRssFeeds.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ListView, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;listRssFeeds.Parent" xml:space="preserve">
-    <value>tabRssSettings</value>
-  </data>
-  <data name="&gt;&gt;listRssFeeds.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="columnFeedName.Text" xml:space="preserve">
@@ -3654,18 +2886,6 @@
   <data name="groupFeed.Text" xml:space="preserve">
     <value>Feed</value>
   </data>
-  <data name="&gt;&gt;groupFeed.Name" xml:space="preserve">
-    <value>groupFeed</value>
-  </data>
-  <data name="&gt;&gt;groupFeed.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupFeed.Parent" xml:space="preserve">
-    <value>tabRssSettings</value>
-  </data>
-  <data name="&gt;&gt;groupFeed.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="RemoveFeedButton.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -3680,18 +2900,6 @@
   </data>
   <data name="RemoveFeedButton.Text" xml:space="preserve">
     <value>Remove</value>
-  </data>
-  <data name="&gt;&gt;RemoveFeedButton.Name" xml:space="preserve">
-    <value>RemoveFeedButton</value>
-  </data>
-  <data name="&gt;&gt;RemoveFeedButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;RemoveFeedButton.Parent" xml:space="preserve">
-    <value>groupFeed</value>
-  </data>
-  <data name="&gt;&gt;RemoveFeedButton.ZOrder" xml:space="preserve">
-    <value>0</value>
   </data>
   <data name="AddFeedButton.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -3708,18 +2916,6 @@
   <data name="AddFeedButton.Text" xml:space="preserve">
     <value>Add</value>
   </data>
-  <data name="&gt;&gt;AddFeedButton.Name" xml:space="preserve">
-    <value>AddFeedButton</value>
-  </data>
-  <data name="&gt;&gt;AddFeedButton.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;AddFeedButton.Parent" xml:space="preserve">
-    <value>groupFeed</value>
-  </data>
-  <data name="&gt;&gt;AddFeedButton.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="FeedNameTextBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>94, 19</value>
   </data>
@@ -3728,18 +2924,6 @@
   </data>
   <data name="FeedNameTextBox.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
-  </data>
-  <data name="&gt;&gt;FeedNameTextBox.Name" xml:space="preserve">
-    <value>FeedNameTextBox</value>
-  </data>
-  <data name="&gt;&gt;FeedNameTextBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;FeedNameTextBox.Parent" xml:space="preserve">
-    <value>groupFeed</value>
-  </data>
-  <data name="&gt;&gt;FeedNameTextBox.ZOrder" xml:space="preserve">
-    <value>2</value>
   </data>
   <data name="FeedUrlLabel.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -3756,18 +2940,6 @@
   <data name="FeedUrlLabel.Text" xml:space="preserve">
     <value>Feed url:</value>
   </data>
-  <data name="&gt;&gt;FeedUrlLabel.Name" xml:space="preserve">
-    <value>FeedUrlLabel</value>
-  </data>
-  <data name="&gt;&gt;FeedUrlLabel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;FeedUrlLabel.Parent" xml:space="preserve">
-    <value>groupFeed</value>
-  </data>
-  <data name="&gt;&gt;FeedUrlLabel.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
   <data name="FeedUrlTextBox.Location" type="System.Drawing.Point, System.Drawing">
     <value>94, 45</value>
   </data>
@@ -3776,18 +2948,6 @@
   </data>
   <data name="FeedUrlTextBox.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
-  </data>
-  <data name="&gt;&gt;FeedUrlTextBox.Name" xml:space="preserve">
-    <value>FeedUrlTextBox</value>
-  </data>
-  <data name="&gt;&gt;FeedUrlTextBox.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;FeedUrlTextBox.Parent" xml:space="preserve">
-    <value>groupFeed</value>
-  </data>
-  <data name="&gt;&gt;FeedUrlTextBox.ZOrder" xml:space="preserve">
-    <value>4</value>
   </data>
   <data name="FeedNameLabel.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -3804,18 +2964,6 @@
   <data name="FeedNameLabel.Text" xml:space="preserve">
     <value>Feed name:</value>
   </data>
-  <data name="&gt;&gt;FeedNameLabel.Name" xml:space="preserve">
-    <value>FeedNameLabel</value>
-  </data>
-  <data name="&gt;&gt;FeedNameLabel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;FeedNameLabel.Parent" xml:space="preserve">
-    <value>groupFeed</value>
-  </data>
-  <data name="&gt;&gt;FeedNameLabel.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
   <data name="trayImageBrowse.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 260</value>
   </data>
@@ -3827,18 +2975,6 @@
   </data>
   <data name="trayImageBrowse.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
-  </data>
-  <data name="&gt;&gt;trayImageBrowse.Name" xml:space="preserve">
-    <value>trayImageBrowse</value>
-  </data>
-  <data name="&gt;&gt;trayImageBrowse.Type" xml:space="preserve">
-    <value>NeoTransmission.CustomControls.SkinImageBrowseTextBox, NeoTransmission, Version=3.25.6779.39145, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;trayImageBrowse.Parent" xml:space="preserve">
-    <value>tabSkinSettings</value>
-  </data>
-  <data name="&gt;&gt;trayImageBrowse.ZOrder" xml:space="preserve">
-    <value>0</value>
   </data>
   <data name="toolbarImageBrowse.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 6</value>
@@ -3852,18 +2988,6 @@
   <data name="toolbarImageBrowse.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
   </data>
-  <data name="&gt;&gt;toolbarImageBrowse.Name" xml:space="preserve">
-    <value>toolbarImageBrowse</value>
-  </data>
-  <data name="&gt;&gt;toolbarImageBrowse.Type" xml:space="preserve">
-    <value>NeoTransmission.CustomControls.SkinImageBrowseTextBox, NeoTransmission, Version=3.25.6779.39145, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;toolbarImageBrowse.Parent" xml:space="preserve">
-    <value>tabSkinSettings</value>
-  </data>
-  <data name="&gt;&gt;toolbarImageBrowse.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="stateImageBrowse.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 112</value>
   </data>
@@ -3876,18 +3000,6 @@
   <data name="stateImageBrowse.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
   </data>
-  <data name="&gt;&gt;stateImageBrowse.Name" xml:space="preserve">
-    <value>stateImageBrowse</value>
-  </data>
-  <data name="&gt;&gt;stateImageBrowse.Type" xml:space="preserve">
-    <value>NeoTransmission.CustomControls.SkinImageBrowseTextBox, NeoTransmission, Version=3.25.6779.39145, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;stateImageBrowse.Parent" xml:space="preserve">
-    <value>tabSkinSettings</value>
-  </data>
-  <data name="&gt;&gt;stateImageBrowse.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="infopanelImageBrowse.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 186</value>
   </data>
@@ -3899,18 +3011,6 @@
   </data>
   <data name="infopanelImageBrowse.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
-  </data>
-  <data name="&gt;&gt;infopanelImageBrowse.Name" xml:space="preserve">
-    <value>infopanelImageBrowse</value>
-  </data>
-  <data name="&gt;&gt;infopanelImageBrowse.Type" xml:space="preserve">
-    <value>NeoTransmission.CustomControls.SkinImageBrowseTextBox, NeoTransmission, Version=3.25.6779.39145, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;infopanelImageBrowse.Parent" xml:space="preserve">
-    <value>tabSkinSettings</value>
-  </data>
-  <data name="&gt;&gt;infopanelImageBrowse.ZOrder" xml:space="preserve">
-    <value>3</value>
   </data>
   <metadata name="openImageFileDialog.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>351, 17</value>

@@ -159,6 +159,18 @@
   <data name="tabRssSettings.Text" xml:space="preserve">
     <value>Wątki RSS</value>
   </data>
+  <data name="trayImageBrowse.Text" xml:space="preserve">
+    <value>Ikony w obszarze powiadomień</value>
+  </data>
+  <data name="toolbarImageBrowse.Text" xml:space="preserve">
+    <value>Ikony paska narzędzi</value>
+  </data>
+  <data name="stateImageBrowse.Text" xml:space="preserve">
+    <value>Ikony stanu torrentów</value>
+  </data>
+  <data name="infopanelImageBrowse.Text" xml:space="preserve">
+    <value>Ikony kart szczegółów</value>
+  </data>
   <data name="tabSkinSettings.Text" xml:space="preserve">
     <value>Skórka</value>
   </data>
