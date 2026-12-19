@@ -13,17 +13,17 @@
 ;--------------------------------
 
 ; The name of the installer
-Name "Transmission Remote"
+Name "NeoTransmission"
 
 ; The file to write
 !ifndef REV
 OutFile "${ROOT}\artifacts\installers\NeoTransmission-installer.exe"
 !else
-OutFile "${ROOT}\artifacts\installers\NeoTransmission-${REV}-installer.exe"
+OutFile "${ROOT}\artifacts\installers\NeoTransmission-${REV}-x64-installer.exe"
 !endif
 
 ; The default installation directory
-!define ProgramFilesDir "Transmission Remote"
+!define ProgramFilesDir "NeoTransmission"
 
 !ifndef PORTABLE
 ; Registry key to check for directory (so if you install again, it will 
@@ -61,9 +61,9 @@ Var StartMenuFolder
 !insertmacro MUI_PAGE_LICENSE "${ROOT}\LICENSE"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
-;!define MUI_STARTMENUPAGE_REGISTRY_ROOT "HKCU"
-;!define MUI_STARTMENUPAGE_REGISTRY_KEY "Software\TransmissionRemote"
-;!define MUI_STARTMENUPAGE_REGISTRY_VALUENAME "Start Menu Folder"
+!define MUI_STARTMENUPAGE_REGISTRY_ROOT "HKCU"
+!define MUI_STARTMENUPAGE_REGISTRY_KEY "Software\TransmissionRemote"
+!define MUI_STARTMENUPAGE_REGISTRY_VALUENAME "Start Menu Folder"
 !insertmacro MUI_PAGE_STARTMENU Application $StartMenuFolder
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -79,19 +79,19 @@ Var StartMenuFolder
 !insertmacro MUI_RESERVEFILE_LANGDLL
 
 ; English
-LangString NAME_SecTransmissionRemote ${LANG_ENGLISH} "Transmission Remote (required)"
-LangString DESC_SecTransmissionRemote ${LANG_ENGLISH} "If set, a shortcut for Transmission Remote will be created on the desktop."
+LangString NAME_SecTransmissionRemote ${LANG_ENGLISH} "NeoTransmission (required)"
+LangString DESC_SecTransmissionRemote ${LANG_ENGLISH} "NeoTransmission requires the .NET 10 Desktop Runtime (x64)."
 LangString NAME_SecFiletypeAssociations ${LANG_ENGLISH} "Register Filetype Associations"
-LangString DESC_SecFiletypeAssociations ${LANG_ENGLISH} "Register Associations to Transmission Remote"
+LangString DESC_SecFiletypeAssociations ${LANG_ENGLISH} "Register Associations to NeoTransmission"
 LangString NAME_SecRegiterTorrent ${LANG_ENGLISH} "Register .torrent"
-LangString DESC_SecRegiterTorrent ${LANG_ENGLISH} "Register .torrent to Transmission Remote"
+LangString DESC_SecRegiterTorrent ${LANG_ENGLISH} "Register .torrent to NeoTransmission"
 LangString NAME_SecRegiterMagnet ${LANG_ENGLISH} "Register Magnet URI"
-LangString DESC_SecRegiterMagnet ${LANG_ENGLISH} "Register Magnet URI to Transmission Remote"
+LangString DESC_SecRegiterMagnet ${LANG_ENGLISH} "Register Magnet URI to NeoTransmission"
 LangString NAME_SecDesktopIcon ${LANG_ENGLISH} "Create icon on desktop"
-LangString DESC_SecDesktopIcon ${LANG_ENGLISH} "If set, a shortcut for Transmission Remote will be created on the desktop."
+LangString DESC_SecDesktopIcon ${LANG_ENGLISH} "If set, a shortcut for NeoTransmission will be created on the desktop."
 LangString DESC_SecGeoIPDatabase ${LANG_ENGLISH} "GeoIP database"
 LangString NAME_SecLanguages ${LANG_ENGLISH} "Languages"
-LangString DESC_SecLanguages ${LANG_ENGLISH} "Languages for Transmission Remote"
+LangString DESC_SecLanguages ${LANG_ENGLISH} "Languages for NeoTransmission"
 
 ;--------------------------------
 
@@ -115,8 +115,8 @@ Section $(NAME_SecTransmissionRemote) SecTransmissionRemote
   WriteRegStr HKLM "SOFTWARE\TransmissionRemote" "Install_Dir" "$INSTDIR"
   
   ; Write the uninstall keys for Windows
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Transmission Remote" "DisplayName" "Transmission Remote"
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Transmission Remote" "Publisher" "Alan F"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Transmission Remote" "DisplayName" "NeoTransmission"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Transmission Remote" "DisplayVersion" "${REV}"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Transmission Remote" "UninstallString" '"$INSTDIR\uninstall.exe"'
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Transmission Remote" "DisplayIcon" "$INSTDIR\NeoTransmission.exe,0"
   WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Transmission Remote" "NoModify" 1
@@ -125,15 +125,14 @@ Section $(NAME_SecTransmissionRemote) SecTransmissionRemote
 !endif
   
   !insertmacro MUI_STARTMENU_WRITE_BEGIN Application
-    SetShellVarContext current
-    CreateDirectory "$SMPROGRAMS\$StartMenuFolder"
-    CreateShortCut "$SMPROGRAMS\$StartMenuFolder\Transmission Remote.lnk" "$INSTDIR\NeoTransmission.exe" "" "$INSTDIR\NeoTransmission.exe" 0 
 !ifndef PORTABLE
     SetShellVarContext all
-    CreateDirectory "$SMPROGRAMS\$StartMenuFolder"
-;    CreateShortCut "$SMPROGRAMS\$StartMenuFolder\Uninstall.lnk" "$INSTDIR\uninstall.exe" "" "$INSTDIR\uninstall.exe" 0
-    CreateShortCut "$SMPROGRAMS\$StartMenuFolder\Transmission Remote.lnk" "$INSTDIR\NeoTransmission.exe" "" "$INSTDIR\NeoTransmission.exe" 0 
+!else
+    SetShellVarContext current
 !endif
+    CreateDirectory "$SMPROGRAMS\$StartMenuFolder"
+    CreateShortCut "$SMPROGRAMS\$StartMenuFolder\NeoTransmission.lnk" "$INSTDIR\NeoTransmission.exe"
+    SetShellVarContext current
   !insertmacro MUI_STARTMENU_WRITE_END
 
 SectionEnd
@@ -142,8 +141,8 @@ SectionEnd
 
 Section /o $(NAME_SecDesktopIcon) SecDesktopIcon
   SetShellVarContext current
-  SetOutPath "$INSTDIR\bin"
-  CreateShortCut "$DESKTOP\Transmission Remote.lnk" "$INSTDIR\NeoTransmission.exe" "" "$INSTDIR\NeoTransmission.exe" 0
+  SetOutPath "$INSTDIR"
+  CreateShortCut "$DESKTOP\NeoTransmission.lnk" "$INSTDIR\NeoTransmission.exe" "" "$INSTDIR\NeoTransmission.exe" 0
 SectionEnd
 
 Section "GeoIP Database" SecGeoIPDatabase
@@ -229,7 +228,9 @@ SectionGroup $(NAME_SecLanguages) SecLanguages
     File "${APP}\pl-PL\NeoTransmission.resources.dll"
   SectionEnd
   
-  Section /o "Russian" SecLanguagesRussian
+  Section "Russian" SecLanguagesRussian
+    SetOutPath "$INSTDIR\ru"
+    File "${APP}\ru\NeoTransmission.resources.dll"
     CreateDirectory "$INSTDIR\ru-RU"
     SetOutPath "$INSTDIR\ru-RU"
     File "${APP}\ru-RU\NeoTransmission.resources.dll"
@@ -241,6 +242,11 @@ SectionGroup $(NAME_SecLanguages) SecLanguages
     File "${APP}\es-ES\NeoTransmission.resources.dll"
   SectionEnd
   
+  Section /o "Swedish" SecLanguagesSwedish
+    SetOutPath "$INSTDIR\sv-SE"
+    File "${APP}\sv-SE\NeoTransmission.resources.dll"
+  SectionEnd
+
   Section /o "Taiwanese" SecLanguagesTaiwanese
     CreateDirectory "$INSTDIR\zh-TW"
     SetOutPath "$INSTDIR\zh-TW"
@@ -296,19 +302,23 @@ Section "Uninstall"
   Delete "$INSTDIR\nl-NL\NeoTransmission.resources.dll"
   Delete "$INSTDIR\pl-PL\NeoTransmission.resources.dll"
   Delete "$INSTDIR\pt-BR\NeoTransmission.resources.dll"
+  Delete "$INSTDIR\ru\NeoTransmission.resources.dll"
+  Delete "$INSTDIR\sv-SE\NeoTransmission.resources.dll"
   Delete "$INSTDIR\ru-RU\NeoTransmission.resources.dll"
   Delete "$INSTDIR\tr-TR\NeoTransmission.resources.dll"
   Delete "$INSTDIR\zh-CN\NeoTransmission.resources.dll"
   Delete "$INSTDIR\zh-TW\NeoTransmission.resources.dll"
 
+  SetShellVarContext current
+  Delete "$DESKTOP\NeoTransmission.lnk"
   ; Remove shortcuts, if any
   !insertmacro MUI_STARTMENU_GETFOLDER Application $StartMenuFolder
   SetShellVarContext current
-  Delete "$SMPROGRAMS\$StartMenuFolder\*.*"
+  Delete "$SMPROGRAMS\$StartMenuFolder\NeoTransmission.lnk"
   RMDir "$SMPROGRAMS\$StartMenuFolder"
 !ifndef PORTABLE
   SetShellVarContext all
-  Delete "$SMPROGRAMS\$StartMenuFolder\*.*"
+  Delete "$SMPROGRAMS\$StartMenuFolder\NeoTransmission.lnk"
   RMDir "$SMPROGRAMS\$StartMenuFolder"
 !endif
 
@@ -323,6 +333,8 @@ Section "Uninstall"
   RMDir "$INSTDIR\nl-NL"
   RMDir "$INSTDIR\pl-PL"
   RMDir "$INSTDIR\pt-BR"
+  RMDir "$INSTDIR\ru"
+  RMDir "$INSTDIR\sv-SE"
   RMDir "$INSTDIR\ru-RU"
   RMDir "$INSTDIR\tr-TR"
   RMDir "$INSTDIR\zh-CN"
@@ -351,7 +363,11 @@ SectionEnd
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 Function .onInit
-  System::Call 'kernel32::CreateMutexA(i 0, i 0, t "Transmission Remote") ?e'
+  ${IfNot} ${RunningX64}
+    MessageBox MB_OK|MB_ICONSTOP "NeoTransmission requires 64-bit Windows."
+    Abort
+  ${EndIf}
+  System::Call 'kernel32::CreateMutexW(p 0, i 0, w "NeoTransmissionInstaller") p .r1 ?e'
   Pop $R0
   StrCmp $R0 0 +3
     MessageBox MB_OK|MB_ICONEXCLAMATION "The installer is already running."
