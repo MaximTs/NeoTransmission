@@ -27,19 +27,21 @@ namespace NeoTransmission.Commands
     {
         private void ParseVersionAndRevisionResponse(string str, TransmissionDaemonDescriptor descriptor)
         {
-            try
+            if (string.IsNullOrEmpty(str))
+                return;
+
+            int end = 0;
+            while (end < str.Length && (char.IsDigit(str[end]) || str[end] == '.'))
+                end++;
+
+            // Legacy feature checks compare only the major and minor components.
+            string[] parts = str.Substring(0, end).Split('.');
+            string version = parts.Length > 1 ? parts[0] + "." + parts[1] : parts[0];
+            if (double.TryParse(version, System.Globalization.NumberStyles.AllowDecimalPoint, Toolbox.NumberFormat, out double value))
             {
-                for (int i = 0; i < str.Length; i++)
-                {
-                    if ((str[i] < '0' || str[i] > '9') && str[i] != '.')
-                    {
-                        descriptor.Version = Double.Parse(str.Substring(0, i), Toolbox.NumberFormat);
-                        descriptor.Trunk = str[i] == '+';
-                        break;
-                    }
-                }
+                descriptor.Version = value;
+                descriptor.Trunk = end < str.Length && str[end] == '+';
             }
-            catch { }
             try
             {
                 int spaceIndex = str.IndexOf(' ');

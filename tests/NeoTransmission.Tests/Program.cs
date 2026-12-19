@@ -60,6 +60,31 @@ namespace NeoTransmission.Tests
             CheckLogs(form);
             using LocalSettingsDialog settingsDialog = new LocalSettingsDialog();
             using Form aboutDialog = (Form)Activator.CreateInstance(application.Assembly.GetType("NeoTransmission.Forms.AboutDialog"), true);
+            CheckRemoval(form);
+        }
+
+        private static void CheckRemoval(MainWindow form)
+        {
+            foreach (string version in new[] { "4.0.6 (abcdef)", "4.1.0", "2.94 (12345)" })
+            {
+                JsonObject arguments = new JsonObject();
+                arguments.Put("version", version);
+                JsonObject response = new JsonObject();
+                response.Put("arguments", arguments);
+                new Commands.SessionCommand(response, new WebHeaderCollection());
+                JsonObject delete = (JsonObject)Requests.RemoveTorrent(new JsonArray(), true)["arguments"];
+                JsonObject remove = (JsonObject)Requests.RemoveTorrent(new JsonArray(), false)["arguments"];
+                if (!true.Equals(delete["delete-local-data"]) || remove.Contains("delete-local-data"))
+                    throw new Exception("Incorrect removal flags for " + version);
+            }
+
+            Type type = typeof(MainWindow);
+            type.GetMethod("CreateTorrentSelectionContextMenu", InstanceFields).Invoke(form, null);
+            var menu = (ContextMenuStrip)type.GetField("_torrentSelectionMenu", InstanceFields).GetValue(form);
+            var command = (ToolStripMenuItem)type.GetField("removeDeleteToolStripMenuItem", InstanceFields).GetValue(form);
+            if (command.ShortcutKeys != (Keys.Shift | Keys.Delete) ||
+                !menu.Items.OfType<ToolStripMenuItem>().Any(item => item.Text == command.Text && !string.IsNullOrEmpty(item.ShortcutKeyDisplayString)))
+                throw new Exception("Missing Shift+Delete command in torrent menus.");
         }
 
         private void CheckSettings(LocalSettings settings)

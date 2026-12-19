@@ -298,7 +298,12 @@ namespace NeoTransmission.Forms
             _torrentSelectionMenu.Items.Add(OtherStrings.Pause, Resources.player_pause, pauseTorrentButton_Click);
             _torrentSelectionMenu.Items.Add(OtherStrings.Remove, Resources.remove16, removeTorrentButton_Click);
             if (Program.DaemonDescriptor.Version >= 1.5)
-                _torrentSelectionMenu.Items.Add(OtherStrings.RemoveAndDelete, Resources.remove_and_delete, removeAndDeleteButton_Click);
+            {
+                _torrentSelectionMenu.Items.Add(new ToolStripMenuItem(OtherStrings.RemoveAndDelete, Resources.remove_and_delete, removeAndDeleteButton_Click)
+                {
+                    ShortcutKeyDisplayString = new KeysConverter().ConvertToString(removeDeleteToolStripMenuItem.ShortcutKeys)
+                });
+            }
             _torrentSelectionMenu.Items.Add(OtherStrings.Recheck, Resources.player_reload, recheckTorrentButton_Click);
             if (Program.DaemonDescriptor.RpcVersion >= 5)
                 _torrentSelectionMenu.Items.Add(OtherStrings.Reannounce, Resources.reannounce, reannounceButton_ButtonClick);
