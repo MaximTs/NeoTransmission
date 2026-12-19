@@ -1009,7 +1009,7 @@ namespace NeoTransmission.Forms
             Program.UploadQueue.AddRange(args);
             if ((_sessionWebClient == null || !_sessionWebClient.IsBusy) && Monitor.TryEnter(this))
             {
-                if (MessageBox.Show(OtherStrings.MustBeConnected, OtherStrings.NotConnected, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                if (MessageBox.Show(this, OtherStrings.MustBeConnected, OtherStrings.NotConnected, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
                 {
                     Program.UploadPrompt = uploadPrompt;
                     Connect();
@@ -1048,10 +1048,10 @@ namespace NeoTransmission.Forms
         private void RemoveTorrentsPrompt()
         {
             if (torrentListView.SelectedItems.Count == 1
-                && MessageBox.Show(string.Format(OtherStrings.ConfirmSingleRemove, torrentListView.SelectedItems[0].Text), OtherStrings.Confirm, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                && MessageBox.Show(this, string.Format(OtherStrings.ConfirmSingleRemove, torrentListView.SelectedItems[0].Text), OtherStrings.Confirm, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
                 RemoveTorrents(false);
             else if (torrentListView.SelectedItems.Count > 1
-                && MessageBox.Show(string.Format(OtherStrings.ConfirmMultipleRemove, torrentListView.SelectedItems.Count), OtherStrings.Confirm, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                && MessageBox.Show(this, string.Format(OtherStrings.ConfirmMultipleRemove, torrentListView.SelectedItems.Count), OtherStrings.Confirm, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
                 RemoveTorrents(false);
         }
 
@@ -1060,10 +1060,10 @@ namespace NeoTransmission.Forms
             if (Program.DaemonDescriptor.Version >= 1.5)
             {
                 if (torrentListView.SelectedItems.Count == 1
-                    && MessageBox.Show(string.Format(OtherStrings.ConfirmSingleRemoveAndDelete, torrentListView.SelectedItems[0].Text, Environment.NewLine + Environment.NewLine), OtherStrings.Confirm, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    && MessageBox.Show(this, string.Format(OtherStrings.ConfirmSingleRemoveAndDelete, torrentListView.SelectedItems[0].Text, Environment.NewLine + Environment.NewLine), OtherStrings.Confirm, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
                     RemoveTorrents(true);
                 else if (torrentListView.SelectedItems.Count > 1
-                    && MessageBox.Show(string.Format(OtherStrings.ConfirmMultipleRemoveAndDelete, torrentListView.SelectedItems.Count, Environment.NewLine + Environment.NewLine), OtherStrings.Confirm, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    && MessageBox.Show(this, string.Format(OtherStrings.ConfirmMultipleRemoveAndDelete, torrentListView.SelectedItems.Count, Environment.NewLine + Environment.NewLine), OtherStrings.Confirm, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
                     RemoveTorrents(true);
             }
         }
@@ -2156,7 +2156,7 @@ namespace NeoTransmission.Forms
             if (torrentListView.SelectedItems.Count > 0)
             {
                 string question = torrentListView.SelectedItems.Count == 1 ? string.Format(OtherStrings.ConfirmSingleRecheck, torrentListView.SelectedItems[0].Text) : string.Format(OtherStrings.ConfirmMultipleRecheck, torrentListView.SelectedItems.Count);
-                if (MessageBox.Show(question, OtherStrings.Confirm, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                if (MessageBox.Show(this, question, OtherStrings.Confirm, MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
                     Program.Form.SetupAction(CommandFactory.RequestAsync(Requests.Generic(ProtocolConstants.METHOD_TORRENTVERIFY, BuildIdArray())));
             }
         }
@@ -2262,8 +2262,8 @@ namespace NeoTransmission.Forms
                     Version thisVersion = Assembly.GetEntryAssembly().GetName().Version;
                     if (latestVersion > thisVersion)
                     {
-                        if (MessageBox.Show(string.Format(OtherStrings.NewerVersion, latestVersion.Major, latestVersion.Minor), OtherStrings.UpgradeAvailable, MessageBoxButtons.YesNo, MessageBoxIcon.Information)
-                            == DialogResult.Yes)
+                        if (MessageBox.Show(this, string.Format(OtherStrings.NewerVersion, latestVersion.Major, latestVersion.Minor), OtherStrings.UpgradeAvailable, MessageBoxButtons.OKCancel, MessageBoxIcon.Information)
+                            == DialogResult.OK)
                         {
                             Process.Start(new ProcessStartInfo(DownloadsPage) { UseShellExecute = true });
                         }

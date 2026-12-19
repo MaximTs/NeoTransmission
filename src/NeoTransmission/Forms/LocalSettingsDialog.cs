@@ -31,6 +31,7 @@ namespace NeoTransmission.Forms
         #region Fields
         private ListViewItem _current;
         private bool _serversettingschanged;
+        private bool _restoringServerSelection;
         #endregion
 
         public LocalSettingsDialog()
@@ -223,13 +224,17 @@ Unix:
 
         private void SaveButton_Click(object sender, EventArgs e)
         {
-            AskToSaveServerIfNeed();
-            SaveSettings();
+            if (ConfirmServerChanges())
+                SaveSettings();
         }
 
         private void SaveAndConnectButton_Click(object sender, EventArgs e)
         {
-            AskToSaveServerIfNeed();
+            if (!ConfirmServerChanges())
+            {
+                DialogResult = DialogResult.None;
+                return;
+            }
             SaveSettings();
             //LocalSettings sett = Program.Settings;
             //string originalHost = sett.Current.Host;
@@ -337,6 +342,9 @@ Unix:
 
         private void listServers_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
         {
+            if (_restoringServerSelection)
+                return;
+
             if (e.IsSelected)
             {
                 _current = e.Item;
@@ -373,22 +381,38 @@ Unix:
                     }
                 }
             }
-            else
+            else if (!ConfirmServerChanges())
             {
-                AskToSaveServerIfNeed();
+                // Wait until the list finishes selecting the next server.
+                _restoringServerSelection = true;
+                BeginInvoke(new Action(() =>
+                {
+                    try
+                    {
+                        _current.Selected = true;
+                        _current.Focused = true;
+                    }
+                    finally
+                    {
+                        _restoringServerSelection = false;
+                    }
+                }));
+                return;
             }
             _serversettingschanged = false;
             removeServerToolStripMenuItem.Enabled = removeServerButton.Enabled = tabServerSettings.Enabled = listServers.SelectedItems.Count > 0;
         }
 
-        private void AskToSaveServerIfNeed()
+        private bool ConfirmServerChanges()
         {
-            if (_serversettingschanged)
-            {
-                Trace.Assert(_current != null, "AskToSaveServerIfNeed souldnt called if no server is selected"); // DONT translate this
-                if (MessageBox.Show(string.Format(OtherStrings.ConfirmSaveServer, _current.Name), OtherStrings.Confirm, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1) == DialogResult.Yes)
-                    SaveServerButton_Click(this, new EventArgs());
-            }
+            if (!_serversettingschanged)
+                return true;
+
+            DialogResult result = MessageBox.Show(this, string.Format(OtherStrings.ConfirmSaveServer, _current.Name),
+                OtherStrings.Confirm, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
+                SaveServerButton_Click(this, EventArgs.Empty);
+            return result != DialogResult.Cancel;
         }
 
         private void PlinkPathTextBox_TextChanged(object sender, EventArgs e)
@@ -432,6 +456,10 @@ Unix:
 
         private void removeServerToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            if (!ConfirmServerChanges())
+                return;
+
+            _serversettingschanged = false;
             string name = listServers.SelectedItems[0].Name;
             CurrentProfileComboBox.Items.Remove(name);
             AutoConnectComboBox.Items.Remove(name);
