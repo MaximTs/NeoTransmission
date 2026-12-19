@@ -113,7 +113,6 @@ namespace NeoTransmission.Forms
 
             RestoreFormProperties();
             CreateProfileMenu();
-            //OpenGeoipDatabase();
             LoadSkins();
 
             peersListView.SmallImageList = GeoIPCountry.FlagImageList;
@@ -2294,40 +2293,35 @@ namespace NeoTransmission.Forms
             DoCheckGeoip(true);
         }
 
-        private void DoCheckGeoip(bool alwaysnotify)
+        private async void DoCheckGeoip(bool alwaysnotify)
         {
-            Directory.CreateDirectory(Toolbox.GetApplicationData());
-            TransmissionWebClient client = new TransmissionWebClient(false, false);
-            client.DownloadFileCompleted += delegate (object sender, AsyncCompletedEventArgs e)
+            if (!updateGeoipDatabaseToolStripMenuItem.Enabled)
+                return;
+
+            updateGeoipDatabaseToolStripMenuItem.Enabled = false;
+            try
             {
-                geoip_DownloadFileCompleted(e, alwaysnotify);
-            };
-            client.DownloadFileAsync(new Uri("http://geolite.maxmind.com/download/geoip/database/GeoLiteCountry/GeoIP.dat.gz"), Toolbox.LocateFile(GeoIPCountry.GEOIP_DATABASE_FILE + ".tmp", false, Toolbox.GetApplicationData()));
-        }
+                await GeoIPCountry.UpdateAsync(Toolbox.GetApplicationData(), alwaysnotify);
+                if (IsDisposed || Disposing)
+                    return;
 
-        void geoip_DownloadFileCompleted(AsyncCompletedEventArgs e, bool alwaysnotify)
-        {
-            if (!e.Cancelled)
+                foreach (PeerListViewItem peer in peersListView.Items)
+                    peer.UpdateCountry();
+
+                if (alwaysnotify)
+                    MessageBox.Show(this, OtherStrings.GeoipDatabaseUpdateCompleted, OtherStrings.GeoipDatabase, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
             {
-                try
-                {
-                    if (e.Error != null)
-                        throw e.Error;
-
-                    string dest = Toolbox.LocateFile(GeoIPCountry.GEOIP_DATABASE_FILE, false, Toolbox.GetApplicationData());
-                    if (File.Exists(dest))
-                        File.Delete(dest);
-
-                    File.Move(Toolbox.LocateFile(GeoIPCountry.GEOIP_DATABASE_FILE + ".tmp", false, Toolbox.GetApplicationData()), dest);
-                    GeoIPCountry.ReOpen();
-                    if (alwaysnotify)
-                        MessageBox.Show(OtherStrings.GeoipDatabaseUpdateCompleted, OtherStrings.GeoipDatabase, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (Exception ee)
-                {
-                    if (alwaysnotify)
-                        MessageBox.Show(ee.Message, OtherStrings.GeoipDatabaseUpdateFailed, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                if (alwaysnotify && !IsDisposed && !Disposing)
+                    MessageBox.Show(this, ex.Message, OtherStrings.GeoipDatabaseUpdateFailed, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                else
+                    Trace.WriteLine(ex);
+            }
+            finally
+            {
+                if (!IsDisposed && !Disposing)
+                    updateGeoipDatabaseToolStripMenuItem.Enabled = true;
             }
         }
 

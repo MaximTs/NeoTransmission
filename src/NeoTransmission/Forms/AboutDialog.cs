@@ -37,6 +37,7 @@ namespace NeoTransmission.Forms
         public AboutDialog()
         {
             InitializeComponent();
+            textBoxDescription.Text = " * IP Geolocation by DB-IP (https://db-ip.com), CC BY 4.0" + Environment.NewLine + textBoxDescription.Text;
             Version version = AssemblyVersion;
             Text = $"About {AssemblyTitle}";
             labelProductName.Text = AssemblyTitle;

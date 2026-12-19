@@ -32,24 +32,15 @@ namespace NeoTransmission
             for (int i = 0; i < 7; i++)
                 base.SubItems.Add("");
             this.Address = base.Name = base.Text;
-            int countryIndex = -1;
-            if (!GeoIPCountry.Disabled)
-            {
-                try
-                {
-                    countryIndex = GeoIPCountry.Instance.FindIndex(this.IpAddress);
-                }
-                catch { }
-            }
-            if (countryIndex > 0)
-                this.Country = GeoIPCountry.CountryNames[countryIndex];
+            UpdateCountry();
             this.ClientName = (string)peerObj[ProtocolConstants.FIELD_CLIENTNAME];
             this.Update(peerObj);
-            if (countryIndex > 0)
-            {
-                base.ImageIndex = GeoIPCountry.FlagImageList.Images.IndexOfKey("flags_" + GeoIPCountry.CountryCodes[countryIndex].ToLower());
-            }
             Dns.BeginGetHostEntry(this.IpAddress, new AsyncCallback(GetHostEntryCallback), this);
+        }
+
+        internal void UpdateCountry()
+        {
+            (Country, ImageIndex) = GeoIPCountry.Find(IpAddress);
         }
 
         private delegate void SetHostNameDelegate(IPHostEntry host);

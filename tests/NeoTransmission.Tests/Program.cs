@@ -22,7 +22,7 @@ namespace NeoTransmission.Tests
             try
             {
                 new Program().Run();
-                Console.WriteLine("PASS: .NET 10 startup, resources, languages, logs, settings, paths and HTTP.");
+                Console.WriteLine("PASS: .NET 10 startup, resources, languages, logs, settings, paths, GeoIP and HTTP.");
                 return 0;
             }
             catch (Exception exception)
@@ -51,6 +51,7 @@ namespace NeoTransmission.Tests
             CheckSettings(settings);
             CheckPaths();
             CheckHttp();
+            CheckGeoIp();
             using MainWindow form = new MainWindow();
             application.GetProperty("Form").GetSetMethod(true).Invoke(null, new object[] { form });
             Type taskbarType = application.Assembly.GetType("NeoTransmission.TaskbarHelper");
@@ -60,6 +61,38 @@ namespace NeoTransmission.Tests
             CheckLogs(form);
             using Form aboutDialog = (Form)Activator.CreateInstance(application.Assembly.GetType("NeoTransmission.Forms.AboutDialog"), true);
             CheckRemoval(form);
+        }
+
+        private void CheckGeoIp()
+        {
+            Type geoIp = application.Assembly.GetType("NeoTransmission.CustomControls.GeoIPCountry");
+            if (Environment.GetEnvironmentVariable("NEOTRANSMISSION_TEST_DBIP_DOWNLOAD") == "1")
+            {
+                MethodInfo update = geoIp.GetMethod("UpdateAsync", BindingFlags.Static | BindingFlags.NonPublic);
+                DirectoryInfo directory = Directory.CreateTempSubdirectory();
+                try
+                {
+                    Task.Run(() => (Task)update.Invoke(null, new object[] { directory.FullName, true })).GetAwaiter().GetResult();
+                    if (directory.GetFiles().Single().Name != "dbip-country-lite.mmdb.gz")
+                        throw new Exception("DB-IP download was not installed.");
+                }
+                finally
+                {
+                    directory.Delete(true);
+                }
+            }
+
+            MethodInfo find = geoIp.GetMethod("Find", BindingFlags.Static | BindingFlags.NonPublic);
+            foreach (string address in new[] { "8.8.8.8", "::ffff:8.8.8.8", "2001:4860:4860::8888" })
+            {
+                var result = ((string Name, int Flag))find.Invoke(null, new object[] { IPAddress.Parse(address) });
+                if (string.IsNullOrEmpty(result.Name) || result.Flag < 0)
+                    throw new Exception($"Missing GeoIP country or flag for {address}: {result}");
+            }
+
+            var local = ((string Name, int Flag))find.Invoke(null, new object[] { IPAddress.Loopback });
+            if (local != (string.Empty, -1))
+                throw new Exception($"Unexpected GeoIP result for localhost: {local}");
         }
 
         private static void CheckRemoval(MainWindow form)

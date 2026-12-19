@@ -148,7 +148,7 @@ SectionEnd
 
 Section "GeoIP Database" SecGeoIPDatabase
   SetOutPath "$INSTDIR"
-  File "${APP}\GeoIP.dat"
+  File "${APP}\dbip-country-lite.mmdb.gz"
 SectionEnd
 
 !ifndef PORTABLE
@@ -282,7 +282,8 @@ Section "Uninstall"
   Delete "$INSTDIR\Jayrock.dll"
   Delete "$INSTDIR\Jayrock.Json.dll"
   Delete "$INSTDIR\uninstall.exe"
-  Delete "$INSTDIR\GeoIP.dat"
+  Delete "$INSTDIR\dbip-country-lite.mmdb.gz"
+  Delete "$INSTDIR\MaxMind.Db.dll"
   Delete "$INSTDIR\Readme.md"
   Delete "$INSTDIR\LICENSE"
   Delete "$INSTDIR\cs-CZ\NeoTransmission.resources.dll"

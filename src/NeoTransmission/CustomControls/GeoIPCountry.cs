@@ -1,240 +1,166 @@
-/* GeoIPCountry.cs
- *
- * Copyright (C) 2008 MaxMind, Inc.  All Rights Reserved.
- *
- * This library is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public
- * License as published by the Free Software Foundation; either
- * version 2 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * You should have received a copy of the GNU General Public
- * License along with this library; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
- */
-
 using System;
-using System.Drawing;
+using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using System.Net;
+using System.Net.Http;
+using System.Threading.Tasks;
 using System.Windows.Forms;
-
-// This code is based on MaxMind's original C# code, which was ported from Java.
-// This version is very simplified and does not support a majority of features for speed.
+using MaxMind.Db;
 
 namespace NeoTransmission.CustomControls
 {
-    public sealed class GeoIPCountry : IDisposable
+    internal static class GeoIPCountry
     {
-        private static GeoIPCountry instance = null;
-        private static bool disabled = false;
-
-        private static ImageList _flagImageList = new ImageList();
-        public static ImageList FlagImageList
+        private const string FileName = "dbip-country-lite.mmdb.gz";
+        private const int MaxDatabaseSize = 64 * 1024 * 1024;
+        private static readonly HttpClient Client = new HttpClient
         {
-            get { return _flagImageList; }
-        }
+            MaxResponseContentBufferSize = 32 * 1024 * 1024,
+            Timeout = TimeSpan.FromMinutes(2)
+        };
+        private static Reader _reader;
+        private static bool _loaded;
 
-        public static bool Disabled
+        internal static ImageList FlagImageList { get; } = new ImageList();
+
+        internal static (string Name, int Flag) Find(IPAddress address)
         {
-            get { return disabled; }
-        }
-        private static readonly object padlock = new object();
+            EnsureLoaded();
+            if (_reader == null || address == null)
+                return (string.Empty, -1);
 
-        Stream _geodata;
-        bool _close;
+            if (address.IsIPv4MappedToIPv6)
+                address = address.MapToIPv4();
 
-        // hard coded position of where country data starts in the data file.
-        const long COUNTRY_BEGIN = 16776960;
-
-        public static readonly string[] CountryCodes = { 
-			"--","AP","EU","AD","AE","AF","AG","AI","AL","AM","AN","AO","AQ","AR","AS",
-			"AT","AU","AW","AZ","BA","BB","BD","BE","BF","BG","BH","BI","BJ","BM","BN",
-			"BO","BR","BS","BT","BV","BW","BY","BZ","CA","CC","CD","CF","CG","CH","CI",
-			"CK","CL","CM","CN","CO","CR","CU","CV","CX","CY","CZ","DE","DJ","DK","DM",
-			"DO","DZ","EC","EE","EG","EH","ER","ES","ET","FI","FJ","FK","FM","FO","FR",
-			"FX","GA","GB","GD","GE","GF","GH","GI","GL","GM","GN","GP","GQ","GR","GS",
-			"GT","GU","GW","GY","HK","HM","HN","HR","HT","HU","ID","IE","IL","IN","IO",
-			"IQ","IR","IS","IT","JM","JO","JP","KE","KG","KH","KI","KM","KN","KP","KR",
-			"KW","KY","KZ","LA","LB","LC","LI","LK","LR","LS","LT","LU","LV","LY","MA",
-			"MC","MD","MG","MH","MK","ML","MM","MN","MO","MP","MQ","MR","MS","MT","MU",
-			"MV","MW","MX","MY","MZ","NA","NC","NE","NF","NG","NI","NL","NO","NP","NR",
-			"NU","NZ","OM","PA","PE","PF","PG","PH","PK","PL","PM","PN","PR","PS","PT",
-			"PW","PY","QA","RE","RO","RU","RW","SA","SB","SC","SD","SE","SG","SH","SI",
-			"SJ","SK","SL","SM","SN","SO","SR","ST","SV","SY","SZ","TC","TD","TF","TG",
-			"TH","TJ","TK","TM","TN","TO","TL","TR","TT","TV","TW","TZ","UA","UG","UM",
-			"US","UY","UZ","VA","VC","VE","VG","VI","VN","VU","WF","WS","YE","YT","RS",
-			"ZA","ZM","ME","ZW","A1","A2","O1","AX","GG","IM","JE","BL","MF"
-		};
-
-        public static readonly string[] CountryNames = {
-			"N/A","Asia/Pacific Region","Europe","Andorra","United Arab Emirates","Afghanistan",
-			"Antigua and Barbuda","Anguilla","Albania","Armenia","Netherlands Antilles","Angola",
-			"Antarctica","Argentina","American Samoa","Austria","Australia","Aruba","Azerbaijan",
-			"Bosnia and Herzegovina","Barbados","Bangladesh","Belgium","Burkina Faso","Bulgaria",
-			"Bahrain","Burundi","Benin","Bermuda","Brunei Darussalam","Bolivia","Brazil","Bahamas",
-			"Bhutan","Bouvet Island","Botswana","Belarus","Belize","Canada","Cocos (Keeling) Islands",
-			"Congo, The Democratic Republic of the","Central African Republic","Congo","Switzerland",
-			"Cote D'Ivoire","Cook Islands","Chile","Cameroon","China","Colombia","Costa Rica","Cuba",
-			"Cape Verde","Christmas Island","Cyprus","Czech Republic","Germany","Djibouti","Denmark",
-			"Dominica","Dominican Republic","Algeria","Ecuador","Estonia","Egypt","Western Sahara",
-			"Eritrea","Spain","Ethiopia","Finland","Fiji","Falkland Islands (Malvinas)",
-			"Micronesia, Federated States of","Faroe Islands","France","France, Metropolitan","Gabon",
-			"United Kingdom","Grenada","Georgia","French Guiana","Ghana","Gibraltar","Greenland",
-			"Gambia","Guinea","Guadeloupe","Equatorial Guinea","Greece",
-			"South Georgia and the South Sandwich Islands","Guatemala","Guam","Guinea-Bissau","Guyana",
-			"Hong Kong","Heard Island and McDonald Islands","Honduras","Croatia","Haiti","Hungary",
-			"Indonesia","Ireland","Israel","India","British Indian Ocean Territory","Iraq",
-			"Iran, Islamic Republic of","Iceland","Italy","Jamaica","Jordan","Japan","Kenya",
-			"Kyrgyzstan","Cambodia","Kiribati","Comoros","Saint Kitts and Nevis",
-			"Korea, Democratic People's Republic of","Korea, Republic of","Kuwait","Cayman Islands",
-			"Kazakstan","Lao People's Democratic Republic","Lebanon","Saint Lucia","Liechtenstein",
-			"Sri Lanka","Liberia","Lesotho","Lithuania","Luxembourg","Latvia","Libyan Arab Jamahiriya",
-			"Morocco","Monaco","Moldova, Republic of","Madagascar","Marshall Islands","Macedonia",
-			"Mali","Myanmar","Mongolia","Macau","Northern Mariana Islands","Martinique","Mauritania",
-			"Montserrat","Malta","Mauritius","Maldives","Malawi","Mexico","Malaysia","Mozambique",
-			"Namibia","New Caledonia","Niger","Norfolk Island","Nigeria","Nicaragua","Netherlands",
-			"Norway","Nepal","Nauru","Niue","New Zealand","Oman","Panama","Peru","French Polynesia",
-			"Papua New Guinea","Philippines","Pakistan","Poland","Saint Pierre and Miquelon",
-			"Pitcairn Islands","Puerto Rico","Palestinian Territory","Portugal","Palau","Paraguay",
-			"Qatar","Reunion","Romania","Russian Federation","Rwanda","Saudi Arabia",
-			"Solomon Islands","Seychelles","Sudan","Sweden","Singapore","Saint Helena","Slovenia",
-			"Svalbard and Jan Mayen","Slovakia","Sierra Leone","San Marino","Senegal","Somalia",
-			"Suriname","Sao Tome and Principe","El Salvador","Syrian Arab Republic","Swaziland",
-			"Turks and Caicos Islands","Chad","French Southern Territories","Togo","Thailand",
-			"Tajikistan","Tokelau","Turkmenistan","Tunisia","Tonga","Timor-Leste","Turkey",
-			"Trinidad and Tobago","Tuvalu","Taiwan","Tanzania, United Republic of","Ukraine","Uganda",
-			"United States Minor Outlying Islands","United States","Uruguay","Uzbekistan",
-			"Holy See (Vatican City State)","Saint Vincent and the Grenadines","Venezuela",
-			"Virgin Islands, British","Virgin Islands, U.S.","Vietnam","Vanuatu","Wallis and Futuna",
-			"Samoa","Yemen","Mayotte","Serbia","South Africa","Zambia","Montenegro","Zimbabwe",
-			"Anonymous Proxy","Satellite Provider","Other","Aland Islands","Guernsey","Isle of Man",
-			"Jersey","Saint Barthelemy","Saint Martin"
-		};
-
-        public static GeoIPCountry Instance
-        {
-            get
+            Dictionary<string, object> record;
+            try
             {
-                lock (padlock)
+                record = _reader.Find<Dictionary<string, object>>(address);
+            }
+            catch (InvalidDatabaseException ex)
+            {
+                System.Diagnostics.Trace.WriteLine(ex);
+                _reader.Dispose();
+                _reader = null;
+                return (string.Empty, -1);
+            }
+
+            if (record?.GetValueOrDefault("country") is not Dictionary<string, object> country ||
+                country.GetValueOrDefault("iso_code") is not string code || code == "ZZ")
+                return (string.Empty, -1);
+
+            string key = "flags_" + code.ToLowerInvariant();
+            if (!FlagImageList.Images.ContainsKey(key))
+            {
+                var flag = Properties.Flags.GetFlags(key);
+                if (flag != null)
+                    FlagImageList.Images.Add(key, flag);
+            }
+
+            var names = country.GetValueOrDefault("names") as Dictionary<string, object>;
+            string name = names?.GetValueOrDefault("en") as string ?? code;
+            return (name, FlagImageList.Images.IndexOfKey(key));
+        }
+
+        internal static async Task UpdateAsync(string directory, bool force)
+        {
+            EnsureLoaded();
+            DateTime month = DateTime.UtcNow;
+            if (!force && _reader != null && _reader.Metadata.BuildDate >= new DateTime(month.Year, month.Month, 1))
+                return;
+
+            byte[] data;
+            try
+            {
+                data = await DownloadAsync(month);
+            }
+            catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
+            {
+                // The new monthly release may not have been published yet.
+                data = await DownloadAsync(month.AddMonths(-1));
+            }
+
+            Directory.CreateDirectory(directory);
+            string temporary = Path.Combine(directory, Path.GetRandomFileName());
+            try
+            {
+                await File.WriteAllBytesAsync(temporary, data);
+                Reader replacement = await Task.Run(() => OpenDatabase(temporary));
+                try
                 {
-                    if (instance == null && !disabled)
-                    {
-                        try
-                        {
-                            instance = new GeoIPCountry();
-                            for (int i = 0; i < GeoIPCountry.CountryCodes.Length; i++)
-                            {
-                                string flagName = "flags_" + GeoIPCountry.CountryCodes[i].ToLower();
-                                Bitmap flag = global::NeoTransmission.Properties.Flags.GetFlags(flagName);
-                                if (flag != null)
-                                    _flagImageList.Images.Add(flagName, flag);
-                            }
-                        }
-                        catch
-                        {
-                            disabled = true;
-                        }
-                    }
-                    return instance;
+                    if (_reader != null && replacement.Metadata.BuildDate < _reader.Metadata.BuildDate)
+                        return;
+
+                    File.Move(temporary, Path.Combine(directory, FileName), true);
+                    _reader?.Dispose();
+                    _reader = replacement;
+                    replacement = null;
+                }
+                finally
+                {
+                    replacement?.Dispose();
+                }
+            }
+            finally
+            {
+                File.Delete(temporary);
+            }
+        }
+
+        private static Task<byte[]> DownloadAsync(DateTime month)
+        {
+            string release = month.ToString("yyyy-MM", CultureInfo.InvariantCulture);
+            return Client.GetByteArrayAsync($"https://download.db-ip.com/free/dbip-country-lite-{release}.mmdb.gz");
+        }
+
+        private static void EnsureLoaded()
+        {
+            if (_loaded)
+                return;
+
+            _loaded = true;
+            foreach (string directory in new[] { Toolbox.GetApplicationData(), Toolbox.GetExecuteDirectory() })
+            {
+                string path = Path.Combine(directory, FileName);
+                if (!File.Exists(path))
+                    continue;
+
+                try
+                {
+                    _reader = OpenDatabase(path);
+                    return;
+                }
+                catch (Exception ex) when (ex is IOException or InvalidDataException or InvalidDatabaseException or UnauthorizedAccessException)
+                {
+                    System.Diagnostics.Trace.WriteLine(ex);
                 }
             }
         }
 
-        public static void ReOpen()
+        private static Reader OpenDatabase(string path)
         {
-            if (instance != null)
+            using var file = File.OpenRead(path);
+            using var gzip = new GZipStream(file, CompressionMode.Decompress);
+            using var content = new MemoryStream();
+            byte[] buffer = new byte[81920];
+            int count;
+            while ((count = gzip.Read(buffer)) > 0)
             {
-                instance.Dispose();
-                instance = null;
-            }
-            _flagImageList.Images.Clear();
-            disabled = false;
-        }
-
-        public const string GEOIP_DATABASE_FILE = "GeoIP.dat";
-
-        private GeoIPCountry()
-        {
-            FileStream fs = new FileStream(Toolbox.LocateFile(GEOIP_DATABASE_FILE, Toolbox.GetApplicationData(), Toolbox.GetExecuteDirectory()), FileMode.Open, FileAccess.Read);
-            _geodata = (Stream)fs;
-            _close = true;
-        }
-
-        public int FindIndex(IPAddress ip)
-        {
-            return (int)FindCountryCode(0, AddressToLong(ip), 31);
-        }
-
-        // Converts an IPv4 address into a long, for reading from geo database
-        long AddressToLong(IPAddress ip)
-        {
-            if (ip.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork)
-                throw new InvalidOperationException("IP address is not IPv4");
-
-            long num = 0;
-            byte[] bytes = ip.GetAddressBytes();
-            for (int i = 0; i < 4; ++i)
-            {
-                long y = bytes[i];
-                if (y < 0)
-                    y += 256;
-                num += y << ((3 - i) * 8);
+                if (content.Length + count > MaxDatabaseSize)
+                    throw new InvalidDataException("DB-IP Country Lite database exceeds the size limit.");
+                content.Write(buffer, 0, count);
             }
 
-            return num;
-        }
-
-        // Traverses the GeoIP binary data looking for a country code based
-        // on the IP address mask
-        long FindCountryCode(long offset, long ipnum, int depth)
-        {
-            byte[] buffer = new byte[6]; // 2 * MAX_RECORD_LENGTH
-            long[] x = new long[2];
-            if (depth < 0)
-                throw new IOException("Cannot seek GeoIP database");
-
-            _geodata.Seek(6 * offset, SeekOrigin.Begin);
-            _geodata.Read(buffer, 0, 6);
-
-            for (int i = 0; i < 2; i++)
+            content.Position = 0;
+            var reader = new Reader(content);
+            if (reader.Metadata.DatabaseType != "DBIP-Country-Lite")
             {
-                x[i] = 0;
-                for (int j = 0; j < 3; j++)
-                {
-                    int y = buffer[i * 3 + j];
-                    if (y < 0)
-                        y += 256;
-                    x[i] += (y << (j * 8));
-                }
+                reader.Dispose();
+                throw new InvalidDataException("Expected a DB-IP Country Lite database.");
             }
-
-            if ((ipnum & (1 << depth)) > 0)
-            {
-                if (x[1] >= COUNTRY_BEGIN)
-                    return x[1] - COUNTRY_BEGIN;
-                return FindCountryCode(x[1], ipnum, depth - 1);
-            }
-            else
-            {
-                if (x[0] >= COUNTRY_BEGIN)
-                    return x[0] - COUNTRY_BEGIN;
-                return FindCountryCode(x[0], ipnum, depth - 1);
-            }
-        }
-
-        public void Dispose()
-        {
-            if (_close && _geodata != null)
-            {
-                _geodata.Close();
-                _geodata = null;
-            }
+            return reader;
         }
     }
 }
-
