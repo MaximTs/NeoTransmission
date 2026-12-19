@@ -9,6 +9,7 @@ dotnet run --project tests/NeoTransmission.Tests -c Release
 This dependency-free test runner exits with a nonzero code on failure. It covers:
 
 - Creation of the main window, settings dialog and About dialog, including embedded resources.
+- Opening/reopening the log window, receiving background entries and hit testing every log cell.
 - Loading satellite assemblies and switching English/Russian in both directions.
 - Preservation of torrent display values and the decimal point when changing language.
 - JSON settings round trips and Windows/Unix path handling.

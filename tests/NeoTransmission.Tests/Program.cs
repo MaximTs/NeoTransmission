@@ -22,7 +22,7 @@ namespace NeoTransmission.Tests
             try
             {
                 new Program().Run();
-                Console.WriteLine("PASS: .NET 10 startup, resources, languages, settings, paths and HTTP.");
+                Console.WriteLine("PASS: .NET 10 startup, resources, languages, logs, settings, paths and HTTP.");
                 return 0;
             }
             catch (Exception exception)
@@ -34,6 +34,8 @@ namespace NeoTransmission.Tests
 
         private void Run()
         {
+            Control.CheckForIllegalCrossThreadCalls = true;
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Thread.CurrentThread.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
@@ -55,6 +57,7 @@ namespace NeoTransmission.Tests
             object taskbar = Activator.CreateInstance(taskbarType, true);
             typeof(MainWindow).GetField("_taskbar", InstanceFields).SetValue(form, taskbar);
             CheckLanguages(form);
+            CheckLogs(form);
             using LocalSettingsDialog settingsDialog = new LocalSettingsDialog();
             using Form aboutDialog = (Form)Activator.CreateInstance(application.Assembly.GetType("NeoTransmission.Forms.AboutDialog"), true);
         }
@@ -150,5 +153,61 @@ namespace NeoTransmission.Tests
                 throw new Exception("Tray menu was not created.");
         }
 
+
+        private void CheckLogs(MainWindow mainWindow)
+        {
+            System.Collections.IList logs = (System.Collections.IList)application.GetProperty("LogItems").GetValue(null);
+            Type itemType = application.Assembly.GetType("NeoTransmission.LogListViewItem");
+            ListViewItem item = (ListViewItem)Activator.CreateInstance(itemType, new object[] { "12:00:00" });
+            item.SubItems.Add("Test");
+            item.SubItems.Add("Regression log entry");
+            logs.Add(item);
+            for (int index = 0; index < 2; index++)
+            {
+                Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo(index == 0 ? "ru-RU" : "en-US");
+                using ErrorLogWindow window = ClassSingleton<ErrorLogWindow>.Instance;
+                Task.Run(() => application.GetMethod("Log", new[] { typeof(string), typeof(string), typeof(long), typeof(bool) }).Invoke(null, new object[] { "Test", "Background debug entry", -1L, true })).GetAwaiter().GetResult();
+                window.ShowInTaskbar = false;
+                window.StartPosition = FormStartPosition.Manual;
+                window.Location = new System.Drawing.Point(-32000, -32000);
+                typeof(MainWindow).GetMethod("showErrorLogToolStripMenuItem_Click", InstanceFields).Invoke(mainWindow, new object[] { null, EventArgs.Empty });
+                ListView list = (ListView)typeof(ErrorLogWindow).GetField("errorListView", InstanceFields).GetValue(window);
+                if (list.Items.Count != 1 || list.Items[0].SubItems[2].Text != "Regression log entry")
+                    throw new Exception("Opening the log window lost entries.");
+                CheckLogHitTests(list);
+                MethodInfo log = application.GetMethod("Log", new[] { typeof(string), typeof(string), typeof(long), typeof(bool) });
+                Task.Run(() => log.Invoke(null, new object[] { "Test", "Live entry", -1L, false })).GetAwaiter().GetResult();
+                Application.DoEvents();
+                if (list.Items.Count != 2)
+                    throw new Exception("A background log entry did not reach the UI.");
+                CheckLogHitTests(list);
+                CheckBox debug = (CheckBox)typeof(ErrorLogWindow).GetField("DebugCheckBox", InstanceFields).GetValue(window);
+                debug.Checked = true;
+                if (list.Items.Count != 3)
+                    throw new Exception("Debug filtering lost or duplicated log entries.");
+                CheckLogHitTests(list);
+                Task.Run(() => log.Invoke(null, new object[] { "Test", "Queued before closing", -1L, false })).GetAwaiter().GetResult();
+                window.Close();
+                Application.DoEvents();
+                logs.Clear();
+                logs.Add(item);
+            }
+            logs.Clear();
+        }
+
+        private void CheckLogHitTests(ListView list)
+        {
+            foreach (ListViewItem item in list.Items)
+            {
+                int columnOffset = 0;
+                foreach (ColumnHeader column in list.Columns)
+                {
+                    System.Drawing.Point point = list.PointToScreen(new System.Drawing.Point(columnOffset + 5, item.Bounds.Top + 5));
+                    if (list.AccessibilityObject.HitTest(point.X, point.Y) == null)
+                        throw new Exception("A log cell is missing from accessibility hit testing.");
+                    columnOffset += column.Width;
+                }
+            }
+        }
     }
 }

@@ -17,6 +17,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Windows.Forms;
 using NeoTransmission.Comparers;
 using NeoTransmission.CustomControls;
@@ -28,34 +29,19 @@ namespace NeoTransmission.Forms
         private readonly ErrorsListViewColumnSorter _lvwColumnSorter;
         private int _lastlogitemscount;
 
-        private readonly EventHandler _onErrorDelegate;
+        private SynchronizationContext _uiContext;
 
         private ErrorLogWindow()
         {
-            Program.OnError += _onErrorDelegate = OnError;
             InitializeComponent();
             errorListView.ListViewItemSorter = _lvwColumnSorter = new ErrorsListViewColumnSorter();
         }
 
         private void ErrorLogWindow_Load(object sender, EventArgs e)
         {
-            errorListView.BeginUpdate();
-            bool showdebug = DebugCheckBox.Checked;
-            lock (Program.LogItems)
-            {
-                lock (errorListView)
-                {
-                    foreach (LogListViewItem item in Program.LogItems)
-                    {
-                        if (!item.Debug || showdebug)
-                            errorListView.Items.Add((ListViewItem)item.Clone());
-                    }
-                    _lastlogitemscount = Program.LogItems.Count;
-                }
-            }
-            errorListView.Sort();
-            Toolbox.StripeListView(errorListView);
-            errorListView.EndUpdate();
+            _uiContext = SynchronizationContext.Current;
+            Program.OnError += OnError;
+            LoadLogItems();
         }
 
         private void closeButton_Click(object sender, EventArgs e)
@@ -77,38 +63,40 @@ namespace NeoTransmission.Forms
 
         private void ErrorLogWindow_FormClosing(object sender, FormClosingEventArgs e)
         {
-            Program.OnError -= _onErrorDelegate;
+            Program.OnError -= OnError;
         }
 
-        private delegate void OnErrorDelegate(object sender, EventArgs e);
         private void OnError(object sender, EventArgs e)
         {
-            if (errorListView.InvokeRequired)
-                errorListView.Invoke(new OnErrorDelegate(OnError), sender, e);
-            else
+            _uiContext.Post(_ => UpdateLogItems(), null);
+        }
+
+        private void UpdateLogItems()
+        {
+            if (IsDisposed || Disposing)
+                return;
+
+            errorListView.BeginUpdate();
+            bool isDebugVisible = DebugCheckBox.Checked;
+            lock (Program.LogItems)
             {
-                errorListView.BeginUpdate();
-                bool showdebug = DebugCheckBox.Checked;
-                lock (Program.LogItems)
+                lock (errorListView)
                 {
-                    lock (errorListView)
+                    List<LogListViewItem> logItems = Program.LogItems;
+                    if (logItems.Count > _lastlogitemscount)
                     {
-                        List<LogListViewItem> logItems = Program.LogItems;
-                        if (logItems.Count > _lastlogitemscount)
+                        for (int i = _lastlogitemscount; i < logItems.Count; i++)
                         {
-                            for (int i = _lastlogitemscount; i < logItems.Count; i++)
-                            {
-                                if (!logItems[i].Debug || showdebug)
-                                    errorListView.Items.Add((ListViewItem)logItems[i].Clone());
-                            }
-                            _lastlogitemscount = Program.LogItems.Count;
+                            if (!logItems[i].Debug || isDebugVisible)
+                                errorListView.Items.Add(CreateLogRow(logItems[i]));
                         }
+                        _lastlogitemscount = Program.LogItems.Count;
                     }
                 }
-                errorListView.Sort();
-                Toolbox.StripeListView(errorListView);
-                errorListView.EndUpdate();
             }
+            errorListView.Sort();
+            Toolbox.StripeListView(errorListView);
+            errorListView.EndUpdate();
         }
 
         private void errorListView_DoubleClick(object sender, EventArgs e)
@@ -140,7 +128,36 @@ namespace NeoTransmission.Forms
         private void DebugCheckBox_CheckedChanged(object sender, EventArgs e)
         {
             errorListView.Items.Clear();
-            ErrorLogWindow_Load(this, e);
+            LoadLogItems();
+        }
+
+        private void LoadLogItems()
+        {
+            errorListView.BeginUpdate();
+            bool isDebugVisible = DebugCheckBox.Checked;
+            lock (Program.LogItems)
+            {
+                lock (errorListView)
+                {
+                    foreach (LogListViewItem item in Program.LogItems)
+                    {
+                        if (!item.Debug || isDebugVisible)
+                            errorListView.Items.Add(CreateLogRow(item));
+                    }
+                    _lastlogitemscount = Program.LogItems.Count;
+                }
+            }
+            errorListView.Sort();
+            Toolbox.StripeListView(errorListView);
+            errorListView.EndUpdate();
+        }
+
+        private ListViewItem CreateLogRow(LogListViewItem item)
+        {
+            ListViewItem row = new ListViewItem(item.Text);
+            for (int index = 1; index < item.SubItems.Count; index++)
+                row.SubItems.Add(item.SubItems[index].Text);
+            return row;
         }
     }
 }
